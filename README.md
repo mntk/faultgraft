@@ -30,6 +30,8 @@ python -m faultgraft core serve
 
 Open [http://127.0.0.1:8765](http://127.0.0.1:8765) to see persisted live state, hypothesis lineage, rejected candidates, evidence and events. The page polls every two seconds and is read-only. Approval and abort remain CLI actions. Do not expose this port to the internet.
 
+![FaultGraft incident monitor: real incident state, hypothesis lineage (rejected → verified candidates), fresh-clone verification result and the ordered event journal](docs/assets/monitor.png)
+
 To exercise human controls, substitute the actual incident ID printed by the CLI for ID below:
 
 ```bash
