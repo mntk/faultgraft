@@ -1,0 +1,9 @@
+flowchart TB
+    Dev["Developer workstation"] --> Control["Proposed private control plane"]
+    Control --> Store[("Proposed SQLite state")]
+    Control --> Policy["Proposed budget and execution policy"]
+    Policy --> Runner["Proposed restricted execution service"]
+    Runner --> Work["Disposable worktree for trusted code"]
+    Runner --> Verify["Separate verification environment"]
+    Control --> View["Proposed live graph UI"]
+    Hosted["Untrusted multi-tenant code"] -.-> Strong["Requires stronger tested isolation"]

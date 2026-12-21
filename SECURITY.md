@@ -1,0 +1,13 @@
+# Security policy and trust boundaries
+
+**FaultGraft runs only bundled trusted synthetic fixtures. It is not a secure sandbox, a multi-tenant service, or a tool for ingesting untrusted code.**
+
+- The provider can return only allowlisted typed actions with constrained parameters. The controller generates reviewed templates; it does not execute model-produced code, commands, paths or arbitrary patches.
+- Git/Python subprocesses use argument lists, no shell, a 30-second per-command timeout, disabled Git hooks and suppressed Git configuration. FaultGraft model environment variables are excluded from the subprocess environment. Other environment variables still exist; this is not credential isolation.
+- Evaluators live outside candidate worktrees; supported patches cannot change them. Worktrees share Git metadata. Fresh clones support independent patch application, not OS-level isolation. Forced termination can leave temporary files.
+- Optional model mode sends synthetic fixture information, prior outcomes and memory hints to a user-selected endpoint; no actual LLM was called for this release; the HTTP integration tests use a deterministic loopback stub. API keys stay in the environment. The adapter rejects duplicate JSON keys and non-finite constants, bounds response bytes and proposal text, blocks redirects, permits HTTPS or loopback HTTP, bypasses environment proxies for loopback HTTP, and does not retry. The configured timeout is per socket I/O, not a hard deadline. Provider endpoints are trusted configuration. Do not put personal/private data into fixture metadata or prompts.
+- SQLite state and model-provided text are local sensitive data. The local user can modify the DB. The read-only monitor binds to 127.0.0.1, restricts Host and cross-site requests, and renders text with textContent; it is not an authenticated or hardened service. Do not expose it on a LAN or the internet. No CORS or public write API is supplied.
+- Approval gates are application controls, not protection against someone with direct filesystem or database access. Patch export writes a new file without auto-application; examine the diff before applying it anywhere.
+- Model token accounting is retrospective, not a hard monetary cap. Age/abort checks are cooperative; they do not stop in-flight network or subprocess operations immediately.
+
+Do not run unreviewed sources using internal fixture functions. A future general-code runner needs a vetted least-privilege sandbox, network restrictions, protected evaluator mounts, resource limits and adversarial tests. Report security issues privately to the maintainer; never post credentials or sensitive traces in public issues. No production guarantee or support SLA.

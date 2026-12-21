@@ -1,0 +1,15 @@
+stateDiagram-v2
+    [*] --> queued
+    queued --> running: claim
+    running --> paused: trial checkpoint
+    paused --> running: resume
+    running --> running: reject / propose / trial / verify
+    running --> awaiting_approval: fresh-clone pass + episode proposal
+    awaiting_approval --> approved: human patch approval
+    approved --> [*]
+    running --> unresolved: budget or no viable hypothesis
+    running --> failed: execution or provider error
+    running --> aborted: cooperative abort
+    queued --> aborted
+    paused --> aborted
+    awaiting_approval --> aborted

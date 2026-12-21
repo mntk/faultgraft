@@ -1,0 +1,19 @@
+flowchart TD
+    Human["Developer / CLI"] --> Core["Deterministic coordinator"]
+    Core --> Architect["Hypothesis architect"]
+    Architect --> Model["Scripted or optional model provider"]
+    Model --> Gate["Typed proposal + policy gate"]
+    Gate --> Trial["Merge surgeon / root-cause detective"]
+    Trial --> Worktree["Separate Git trial"]
+    Worktree --> Oracle["Fixed evaluation contract"]
+    Oracle --> Core
+    Core --> Verify["Independent fresh-clone verifier"]
+    Verify --> Review["Human patch approval"]
+    Review --> Export["Patch export only"]
+    Verify --> Reflect["Deterministic reflector"]
+    Reflect --> MemoryGate["Separate memory approval"]
+    Review --> MemoryGate
+    MemoryGate --> Memory[("Approved episodes")]
+    Memory -->|"Hints only"| Architect
+    Core --> DB[("SQLite state + event journal")]
+    DB --> Monitor["Local live read-only monitor"]

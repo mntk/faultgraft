@@ -1,0 +1,38 @@
+erDiagram
+    INCIDENT ||--o{ HYPOTHESIS : contains
+    HYPOTHESIS ||--o{ EVALUATION : produces
+    INCIDENT ||--o{ EVENT : records
+    INCIDENT ||--o| VERIFIED_EPISODE : yields
+    VERIFIED_EPISODE ||--o{ PLAYBOOK_RULE : informs
+    INCIDENT {
+        string incident_id PK
+        string base_commit
+        string status
+    }
+    HYPOTHESIS {
+        string hypothesis_id PK
+        string incident_id FK
+        string patch_sha256
+        string verdict
+    }
+    EVALUATION {
+        string evaluation_id PK
+        string hypothesis_id FK
+        int passed
+        int total
+    }
+    EVENT {
+        string incident_id FK
+        int seq
+        string event_type
+    }
+    VERIFIED_EPISODE {
+        string episode_id PK
+        string incident_id FK
+        string verification_digest
+    }
+    PLAYBOOK_RULE {
+        string rule_id PK
+        string episode_id FK
+        string approval_state
+    }

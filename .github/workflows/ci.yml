@@ -1,0 +1,32 @@
+name: Core regression and fixture evaluation
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ['3.10', '3.12']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run regression tests
+        run: python -m unittest discover -s tests -v
+      - name: Reproduce original case
+        run: python examples/semantic-merge/demo.py
+      - name: Live investigation
+        run: python -m faultgraft
+      - name: Live cancellation investigation
+        run: python -m faultgraft --case async
+      - name: Reproduce bounded Core evaluation
+        run: python evals/run.py

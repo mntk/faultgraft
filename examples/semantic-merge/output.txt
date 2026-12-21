@@ -1,0 +1,24 @@
+A  integer-cents   PASS  subtotal returns cents
+B  vip-discount    PASS  threshold is $50.00
+Git merge          CLEAN (two parents, no text conflicts)
+Business rule      FAIL  $12.00 gets the discount (1200 >= 50)
+
+Reference patch (provided in this fixture)
+--- a/promo.py
++++ b/promo.py
+@@ -1,2 +1,4 @@
++VIP_THRESHOLD_CENTS = 5_000
++
+ def eligible(subtotal):
+-    return subtotal >= 50
++    return subtotal >= VIP_THRESHOLD_CENTS
+
+Order     Expected  Merged    Patched
+$ 0.49    no        no        no
+$ 0.50    no        yes       no
+$12.00    no        yes       no
+$49.99    no        yes       no
+$50.00    yes       yes       yes
+$50.01    yes       yes       yes
+
+PASS  Reproduced the regression and checked the supplied fix.

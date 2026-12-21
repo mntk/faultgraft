@@ -1,0 +1,2322 @@
+{
+  "schema": 1,
+  "provider": "scripted",
+  "model_requests": 0,
+  "python": "3.12.16",
+  "platform": "Linux",
+  "runs": {
+    "semantic_merge": {
+      "elapsed_seconds": 0.288,
+      "state": {
+        "base_commit": "7bcedad2142f2521b0a91fca123638b97c495b65",
+        "baseline": {
+          "checks": [
+            {
+              "actual": false,
+              "cents": 49,
+              "expected": false,
+              "passed": true
+            },
+            {
+              "actual": true,
+              "cents": 50,
+              "expected": false,
+              "passed": false
+            },
+            {
+              "actual": true,
+              "cents": 1200,
+              "expected": false,
+              "passed": false
+            },
+            {
+              "actual": true,
+              "cents": 4999,
+              "expected": false,
+              "passed": false
+            },
+            {
+              "actual": true,
+              "cents": 5000,
+              "expected": true,
+              "passed": true
+            },
+            {
+              "actual": true,
+              "cents": 5001,
+              "expected": true,
+              "passed": true
+            }
+          ],
+          "passed": 3,
+          "total": 6
+        },
+        "candidates": [
+          {
+            "evidence": {
+              "patch": "diff --git a/promo.py b/promo.py\nindex 740ea63..5bbb060 100644\n--- a/promo.py\n+++ b/promo.py\n@@ -1,2 +1,2 @@\n def eligible(subtotal):\n-    return subtotal >= 50\n+    return False\n",
+              "patch_sha256": "e65eca4a3800a0c8fe4f898fc2543a5265555aaf943e3f698507d8e5fb4c105c",
+              "result": {
+                "checks": [
+                  {
+                    "actual": false,
+                    "cents": 49,
+                    "expected": false,
+                    "passed": true
+                  },
+                  {
+                    "actual": false,
+                    "cents": 50,
+                    "expected": false,
+                    "passed": true
+                  },
+                  {
+                    "actual": false,
+                    "cents": 1200,
+                    "expected": false,
+                    "passed": true
+                  },
+                  {
+                    "actual": false,
+                    "cents": 4999,
+                    "expected": false,
+                    "passed": true
+                  },
+                  {
+                    "actual": false,
+                    "cents": 5000,
+                    "expected": true,
+                    "passed": false
+                  },
+                  {
+                    "actual": false,
+                    "cents": 5001,
+                    "expected": true,
+                    "passed": false
+                  }
+                ],
+                "passed": 4,
+                "total": 6
+              }
+            },
+            "fingerprint": "a168c132bdae31a4dcdff2eb18eb5760d0017360d55e12a3f3dedaccbe3b4e1f",
+            "id": "h1",
+            "parent": null,
+            "proposal": {
+              "action": "disable_discounts",
+              "hypothesis": "Disable application of discounts",
+              "parameters": {},
+              "prediction": "Early discounts disappear"
+            },
+            "role": "merge-surgeon",
+            "status": "rejected"
+          },
+          {
+            "evidence": {
+              "patch": "diff --git a/promo.py b/promo.py\nindex 740ea63..4b4cbe5 100644\n--- a/promo.py\n+++ b/promo.py\n@@ -1,2 +1,4 @@\n+VIP_THRESHOLD_CENTS = 5000\n+\n def eligible(subtotal):\n-    return subtotal >= 50\n+    return subtotal >= VIP_THRESHOLD_CENTS\n",
+              "patch_sha256": "b0288ec103cd17f8c6b718c08f5a96ab93959756fe74e8778ce0411f7ed824cb",
+              "result": {
+                "checks": [
+                  {
+                    "actual": false,
+                    "cents": 49,
+                    "expected": false,
+                    "passed": true
+                  },
+                  {
+                    "actual": false,
+                    "cents": 50,
+                    "expected": false,
+                    "passed": true
+                  },
+                  {
+                    "actual": false,
+                    "cents": 1200,
+                    "expected": false,
+                    "passed": true
+                  },
+                  {
+                    "actual": false,
+                    "cents": 4999,
+                    "expected": false,
+                    "passed": true
+                  },
+                  {
+                    "actual": true,
+                    "cents": 5000,
+                    "expected": true,
+                    "passed": true
+                  },
+                  {
+                    "actual": true,
+                    "cents": 5001,
+                    "expected": true,
+                    "passed": true
+                  }
+                ],
+                "passed": 6,
+                "total": 6
+              }
+            },
+            "fingerprint": "39fcb98f83db68189fd37bb4c26ba454374371c093927409d2f9900ea333328e",
+            "id": "h2",
+            "parent": "h1",
+            "proposal": {
+              "action": "set_threshold_cents",
+              "hypothesis": "Normalize threshold to cents",
+              "parameters": {
+                "cents": 5000
+              },
+              "prediction": "Boundary contract passes"
+            },
+            "role": "merge-surgeon",
+            "status": "verified"
+          }
+        ],
+        "case": "merge",
+        "counters": {
+          "model_calls": 0,
+          "proposals": 2,
+          "reported_tokens": 0,
+          "trials": 2
+        },
+        "created_at": 1797862796.7192585,
+        "id": "86867df5be764446b6559f2b4f1020b0",
+        "memory_hints": [],
+        "merge_parents": [
+          "8e83fb7f86d9f1f3f38094b2c8d18c8dcac0e3fc",
+          "bb345ddbb28fbf9b277de39fa364db258bc629ad"
+        ],
+        "policy": {
+          "completion_tokens": 500,
+          "max_age_seconds": 900,
+          "max_model_calls": 4,
+          "max_proposals": 4,
+          "max_reported_tokens": 12000,
+          "max_trials": 3
+        },
+        "provider": {
+          "provider": "scripted"
+        },
+        "schema": 1,
+        "status": "approved",
+        "verification": {
+          "base_commit": "7bcedad2142f2521b0a91fca123638b97c495b65",
+          "method": "fresh-clone/reapply/protected-oracle",
+          "passed": true,
+          "patch_sha256": "b0288ec103cd17f8c6b718c08f5a96ab93959756fe74e8778ce0411f7ed824cb",
+          "result": {
+            "checks": [
+              {
+                "actual": false,
+                "cents": 49,
+                "expected": false,
+                "passed": true
+              },
+              {
+                "actual": false,
+                "cents": 50,
+                "expected": false,
+                "passed": true
+              },
+              {
+                "actual": false,
+                "cents": 1200,
+                "expected": false,
+                "passed": true
+              },
+              {
+                "actual": false,
+                "cents": 4999,
+                "expected": false,
+                "passed": true
+              },
+              {
+                "actual": true,
+                "cents": 5000,
+                "expected": true,
+                "passed": true
+              },
+              {
+                "actual": true,
+                "cents": 5001,
+                "expected": true,
+                "passed": true
+              }
+            ],
+            "passed": 6,
+            "total": 6
+          }
+        },
+        "winner": "h2"
+      },
+      "events": [
+        {
+          "seq": 1,
+          "kind": "incident.created",
+          "time": 1797862796.7197008,
+          "data": {
+            "case": "merge",
+            "policy": {
+              "completion_tokens": 500,
+              "max_age_seconds": 900,
+              "max_model_calls": 4,
+              "max_proposals": 4,
+              "max_reported_tokens": 12000,
+              "max_trials": 3
+            },
+            "provider": {
+              "provider": "scripted"
+            }
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "worker.claimed",
+          "time": 1797862796.7202837,
+          "data": {}
+        },
+        {
+          "seq": 3,
+          "kind": "baseline.evaluated",
+          "time": 1797862796.8431888,
+          "data": {
+            "commit": "7bcedad2142f2521b0a91fca123638b97c495b65",
+            "parents": [
+              "8e83fb7f86d9f1f3f38094b2c8d18c8dcac0e3fc",
+              "bb345ddbb28fbf9b277de39fa364db258bc629ad"
+            ],
+            "result": {
+              "checks": [
+                {
+                  "actual": false,
+                  "cents": 49,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": true,
+                  "cents": 50,
+                  "expected": false,
+                  "passed": false
+                },
+                {
+                  "actual": true,
+                  "cents": 1200,
+                  "expected": false,
+                  "passed": false
+                },
+                {
+                  "actual": true,
+                  "cents": 4999,
+                  "expected": false,
+                  "passed": false
+                },
+                {
+                  "actual": true,
+                  "cents": 5000,
+                  "expected": true,
+                  "passed": true
+                },
+                {
+                  "actual": true,
+                  "cents": 5001,
+                  "expected": true,
+                  "passed": true
+                }
+              ],
+              "passed": 3,
+              "total": 6
+            }
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "architect.requested",
+          "time": 1797862796.8450358,
+          "data": {
+            "proposal_number": 1,
+            "provider": {
+              "provider": "scripted"
+            }
+          }
+        },
+        {
+          "seq": 5,
+          "kind": "hypothesis.admitted",
+          "time": 1797862796.8498132,
+          "data": {
+            "action": "disable_discounts",
+            "candidate": "h1",
+            "parent": null
+          }
+        },
+        {
+          "seq": 6,
+          "kind": "trial.started",
+          "time": 1797862796.8502703,
+          "data": {
+            "candidate": "h1",
+            "role": "merge-surgeon"
+          }
+        },
+        {
+          "seq": 7,
+          "kind": "trial.completed",
+          "time": 1797862796.889915,
+          "data": {
+            "candidate": "h1",
+            "patch_sha256": "e65eca4a3800a0c8fe4f898fc2543a5265555aaf943e3f698507d8e5fb4c105c",
+            "result": {
+              "checks": [
+                {
+                  "actual": false,
+                  "cents": 49,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": false,
+                  "cents": 50,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": false,
+                  "cents": 1200,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": false,
+                  "cents": 4999,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": false,
+                  "cents": 5000,
+                  "expected": true,
+                  "passed": false
+                },
+                {
+                  "actual": false,
+                  "cents": 5001,
+                  "expected": true,
+                  "passed": false
+                }
+              ],
+              "passed": 4,
+              "total": 6
+            },
+            "status": "rejected"
+          }
+        },
+        {
+          "seq": 8,
+          "kind": "architect.requested",
+          "time": 1797862796.8905063,
+          "data": {
+            "proposal_number": 2,
+            "provider": {
+              "provider": "scripted"
+            }
+          }
+        },
+        {
+          "seq": 9,
+          "kind": "hypothesis.admitted",
+          "time": 1797862796.891112,
+          "data": {
+            "action": "set_threshold_cents",
+            "candidate": "h2",
+            "parent": "h1"
+          }
+        },
+        {
+          "seq": 10,
+          "kind": "trial.started",
+          "time": 1797862796.891567,
+          "data": {
+            "candidate": "h2",
+            "role": "merge-surgeon"
+          }
+        },
+        {
+          "seq": 11,
+          "kind": "trial.completed",
+          "time": 1797862796.9361558,
+          "data": {
+            "candidate": "h2",
+            "patch_sha256": "b0288ec103cd17f8c6b718c08f5a96ab93959756fe74e8778ce0411f7ed824cb",
+            "result": {
+              "checks": [
+                {
+                  "actual": false,
+                  "cents": 49,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": false,
+                  "cents": 50,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": false,
+                  "cents": 1200,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": false,
+                  "cents": 4999,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": true,
+                  "cents": 5000,
+                  "expected": true,
+                  "passed": true
+                },
+                {
+                  "actual": true,
+                  "cents": 5001,
+                  "expected": true,
+                  "passed": true
+                }
+              ],
+              "passed": 6,
+              "total": 6
+            },
+            "status": "trial_passed"
+          }
+        },
+        {
+          "seq": 12,
+          "kind": "verifier.started",
+          "time": 1797862796.936967,
+          "data": {
+            "candidate": "h2"
+          }
+        },
+        {
+          "seq": 13,
+          "kind": "verifier.completed",
+          "time": 1797862797.005512,
+          "data": {
+            "base_commit": "7bcedad2142f2521b0a91fca123638b97c495b65",
+            "candidate": "h2",
+            "method": "fresh-clone/reapply/protected-oracle",
+            "passed": true,
+            "patch_sha256": "b0288ec103cd17f8c6b718c08f5a96ab93959756fe74e8778ce0411f7ed824cb",
+            "result": {
+              "checks": [
+                {
+                  "actual": false,
+                  "cents": 49,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": false,
+                  "cents": 50,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": false,
+                  "cents": 1200,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": false,
+                  "cents": 4999,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": true,
+                  "cents": 5000,
+                  "expected": true,
+                  "passed": true
+                },
+                {
+                  "actual": true,
+                  "cents": 5001,
+                  "expected": true,
+                  "passed": true
+                }
+              ],
+              "passed": 6,
+              "total": 6
+            }
+          }
+        },
+        {
+          "seq": 14,
+          "kind": "reflector.episode_proposed",
+          "time": 1797862797.006177,
+          "data": {
+            "episode": {
+              "action": "set_threshold_cents",
+              "base_commit": "7bcedad2142f2521b0a91fca123638b97c495b65",
+              "candidate": "h2",
+              "case": "merge",
+              "checks": {
+                "checks": [
+                  {
+                    "actual": false,
+                    "cents": 49,
+                    "expected": false,
+                    "passed": true
+                  },
+                  {
+                    "actual": false,
+                    "cents": 50,
+                    "expected": false,
+                    "passed": true
+                  },
+                  {
+                    "actual": false,
+                    "cents": 1200,
+                    "expected": false,
+                    "passed": true
+                  },
+                  {
+                    "actual": false,
+                    "cents": 4999,
+                    "expected": false,
+                    "passed": true
+                  },
+                  {
+                    "actual": true,
+                    "cents": 5000,
+                    "expected": true,
+                    "passed": true
+                  },
+                  {
+                    "actual": true,
+                    "cents": 5001,
+                    "expected": true,
+                    "passed": true
+                  }
+                ],
+                "passed": 6,
+                "total": 6
+              },
+              "family": "money-units",
+              "incident": "86867df5be764446b6559f2b4f1020b0",
+              "patch_sha256": "b0288ec103cd17f8c6b718c08f5a96ab93959756fe74e8778ce0411f7ed824cb",
+              "rule": "Normalize the threshold to the current unit and re-test the boundary; derive the value from the new contract."
+            }
+          }
+        },
+        {
+          "seq": 15,
+          "kind": "human.patch_approved",
+          "time": 1797862797.747275,
+          "data": {
+            "patch_sha256": "b0288ec103cd17f8c6b718c08f5a96ab93959756fe74e8778ce0411f7ed824cb"
+          }
+        },
+        {
+          "seq": 16,
+          "kind": "human.memory_approved",
+          "time": 1797862797.7475724,
+          "data": {}
+        }
+      ]
+    },
+    "async_cancellation": {
+      "elapsed_seconds": 0.486,
+      "state": {
+        "candidates": [
+          {
+            "id": "h1",
+            "parent": null,
+            "proposal": {
+              "action": "drop_writes",
+              "parameters": {},
+              "hypothesis": "Avoid staging records",
+              "prediction": "Cancellation clean but retry may fail"
+            },
+            "fingerprint": "6ba43bde266e5f71ea6f81a4d3160c6768831522b2ca0a2d9fb52043c9d8f51a",
+            "status": "rejected",
+            "role": "root-cause-detective",
+            "evidence": {
+              "result": {
+                "passed": 5,
+                "total": 6,
+                "failed_checks": [
+                  "retry_commits_once"
+                ],
+                "checks": {
+                  "cancel_does_not_commit": true,
+                  "cancellation_propagates": true,
+                  "lease_reusable": true,
+                  "pending_rolled_back": true,
+                  "retry_commits_once": false,
+                  "retry_leaves_no_pending": true
+                }
+              },
+              "patch": "diff --git a/worker.py b/worker.py\nindex 875c158..e5dc152 100644\n--- a/worker.py\n+++ b/worker.py\n@@ -1,7 +1,4 @@\n async def process(ledger, lease, staged, proceed, key):\n     async with lease:\n-        ledger[\"pending\"].append(key)\n         staged.set()\n         await proceed.wait()\n-        ledger[\"committed\"].append(key)\n-        ledger[\"pending\"].remove(key)\n",
+              "patch_sha256": "38c482460f2bf34523b28ea27ef24a0753352a7f6248d0313f6b97aba9dfc39d"
+            }
+          },
+          {
+            "id": "h2",
+            "parent": "h1",
+            "proposal": {
+              "action": "rollback_pending",
+              "parameters": {},
+              "hypothesis": "Rollback pending record in finally",
+              "prediction": "All six checks pass"
+            },
+            "fingerprint": "0f68ab3aedf90b1b66930e13fd71a1ff5a99aaad8f870595fdc74ec5c0ca545f",
+            "status": "verified",
+            "role": "root-cause-detective",
+            "evidence": {
+              "result": {
+                "passed": 6,
+                "total": 6,
+                "failed_checks": [],
+                "checks": {
+                  "cancel_does_not_commit": true,
+                  "cancellation_propagates": true,
+                  "lease_reusable": true,
+                  "pending_rolled_back": true,
+                  "retry_commits_once": true,
+                  "retry_leaves_no_pending": true
+                }
+              },
+              "patch": "diff --git a/worker.py b/worker.py\nindex 875c158..6afc70e 100644\n--- a/worker.py\n+++ b/worker.py\n@@ -1,7 +1,9 @@\n async def process(ledger, lease, staged, proceed, key):\n     async with lease:\n         ledger[\"pending\"].append(key)\n-        staged.set()\n-        await proceed.wait()\n-        ledger[\"committed\"].append(key)\n-        ledger[\"pending\"].remove(key)\n+        try:\n+            staged.set()\n+            await proceed.wait()\n+            ledger[\"committed\"].append(key)\n+        finally:\n+            ledger[\"pending\"].remove(key)\n",
+              "patch_sha256": "fdbc75d4dc11f2565c61230cfebb3294d9ef7af69a90740587ede4ef2870d6ca"
+            }
+          }
+        ],
+        "case": "async",
+        "counters": {
+          "model_calls": 0,
+          "proposals": 2,
+          "reported_tokens": 0,
+          "trials": 2
+        },
+        "created_at": 1797862797.007059,
+        "id": "6f5df266d0f54865b7341d4673c876d7",
+        "memory_hints": [],
+        "policy": {
+          "completion_tokens": 500,
+          "max_age_seconds": 900,
+          "max_model_calls": 4,
+          "max_proposals": 4,
+          "max_reported_tokens": 12000,
+          "max_trials": 3
+        },
+        "provider": {
+          "provider": "scripted"
+        },
+        "schema": 1,
+        "status": "awaiting_approval",
+        "base_commit": "1abcb72a18674e446e7b259d7901db60af20b032",
+        "baseline": {
+          "passed": 4,
+          "total": 6,
+          "failed_checks": [
+            "pending_rolled_back",
+            "retry_leaves_no_pending"
+          ],
+          "checks": {
+            "cancel_does_not_commit": true,
+            "cancellation_propagates": true,
+            "lease_reusable": true,
+            "pending_rolled_back": false,
+            "retry_commits_once": true,
+            "retry_leaves_no_pending": false
+          }
+        },
+        "merge_parents": [],
+        "verification": {
+          "base_commit": "1abcb72a18674e446e7b259d7901db60af20b032",
+          "patch_sha256": "fdbc75d4dc11f2565c61230cfebb3294d9ef7af69a90740587ede4ef2870d6ca",
+          "result": {
+            "passed": 6,
+            "total": 6,
+            "failed_checks": [],
+            "checks": {
+              "cancel_does_not_commit": true,
+              "cancellation_propagates": true,
+              "lease_reusable": true,
+              "pending_rolled_back": true,
+              "retry_commits_once": true,
+              "retry_leaves_no_pending": true
+            }
+          },
+          "passed": true,
+          "method": "fresh-clone/reapply/protected-oracle"
+        },
+        "winner": "h2"
+      },
+      "events": [
+        {
+          "seq": 1,
+          "kind": "incident.created",
+          "time": 1797862797.0075166,
+          "data": {
+            "case": "async",
+            "policy": {
+              "completion_tokens": 500,
+              "max_age_seconds": 900,
+              "max_model_calls": 4,
+              "max_proposals": 4,
+              "max_reported_tokens": 12000,
+              "max_trials": 3
+            },
+            "provider": {
+              "provider": "scripted"
+            }
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "worker.claimed",
+          "time": 1797862797.0080054,
+          "data": {}
+        },
+        {
+          "seq": 3,
+          "kind": "baseline.evaluated",
+          "time": 1797862797.161241,
+          "data": {
+            "commit": "1abcb72a18674e446e7b259d7901db60af20b032",
+            "parents": [],
+            "result": {
+              "checks": {
+                "cancel_does_not_commit": true,
+                "cancellation_propagates": true,
+                "lease_reusable": true,
+                "pending_rolled_back": false,
+                "retry_commits_once": true,
+                "retry_leaves_no_pending": false
+              },
+              "failed_checks": [
+                "pending_rolled_back",
+                "retry_leaves_no_pending"
+              ],
+              "passed": 4,
+              "total": 6
+            }
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "architect.requested",
+          "time": 1797862797.1618972,
+          "data": {
+            "proposal_number": 1,
+            "provider": {
+              "provider": "scripted"
+            }
+          }
+        },
+        {
+          "seq": 5,
+          "kind": "hypothesis.admitted",
+          "time": 1797862797.1627483,
+          "data": {
+            "action": "drop_writes",
+            "candidate": "h1",
+            "parent": null
+          }
+        },
+        {
+          "seq": 6,
+          "kind": "trial.started",
+          "time": 1797862797.1634645,
+          "data": {
+            "candidate": "h1",
+            "role": "root-cause-detective"
+          }
+        },
+        {
+          "seq": 7,
+          "kind": "trial.completed",
+          "time": 1797862797.2796493,
+          "data": {
+            "candidate": "h1",
+            "patch_sha256": "38c482460f2bf34523b28ea27ef24a0753352a7f6248d0313f6b97aba9dfc39d",
+            "result": {
+              "checks": {
+                "cancel_does_not_commit": true,
+                "cancellation_propagates": true,
+                "lease_reusable": true,
+                "pending_rolled_back": true,
+                "retry_commits_once": false,
+                "retry_leaves_no_pending": true
+              },
+              "failed_checks": [
+                "retry_commits_once"
+              ],
+              "passed": 5,
+              "total": 6
+            },
+            "status": "rejected"
+          }
+        },
+        {
+          "seq": 8,
+          "kind": "architect.requested",
+          "time": 1797862797.2804608,
+          "data": {
+            "proposal_number": 2,
+            "provider": {
+              "provider": "scripted"
+            }
+          }
+        },
+        {
+          "seq": 9,
+          "kind": "hypothesis.admitted",
+          "time": 1797862797.2813354,
+          "data": {
+            "action": "rollback_pending",
+            "candidate": "h2",
+            "parent": "h1"
+          }
+        },
+        {
+          "seq": 10,
+          "kind": "trial.started",
+          "time": 1797862797.2818627,
+          "data": {
+            "candidate": "h2",
+            "role": "root-cause-detective"
+          }
+        },
+        {
+          "seq": 11,
+          "kind": "trial.completed",
+          "time": 1797862797.36746,
+          "data": {
+            "candidate": "h2",
+            "patch_sha256": "fdbc75d4dc11f2565c61230cfebb3294d9ef7af69a90740587ede4ef2870d6ca",
+            "result": {
+              "checks": {
+                "cancel_does_not_commit": true,
+                "cancellation_propagates": true,
+                "lease_reusable": true,
+                "pending_rolled_back": true,
+                "retry_commits_once": true,
+                "retry_leaves_no_pending": true
+              },
+              "failed_checks": [],
+              "passed": 6,
+              "total": 6
+            },
+            "status": "trial_passed"
+          }
+        },
+        {
+          "seq": 12,
+          "kind": "verifier.started",
+          "time": 1797862797.3681145,
+          "data": {
+            "candidate": "h2"
+          }
+        },
+        {
+          "seq": 13,
+          "kind": "verifier.completed",
+          "time": 1797862797.49108,
+          "data": {
+            "base_commit": "1abcb72a18674e446e7b259d7901db60af20b032",
+            "candidate": "h2",
+            "method": "fresh-clone/reapply/protected-oracle",
+            "passed": true,
+            "patch_sha256": "fdbc75d4dc11f2565c61230cfebb3294d9ef7af69a90740587ede4ef2870d6ca",
+            "result": {
+              "checks": {
+                "cancel_does_not_commit": true,
+                "cancellation_propagates": true,
+                "lease_reusable": true,
+                "pending_rolled_back": true,
+                "retry_commits_once": true,
+                "retry_leaves_no_pending": true
+              },
+              "failed_checks": [],
+              "passed": 6,
+              "total": 6
+            }
+          }
+        },
+        {
+          "seq": 14,
+          "kind": "reflector.episode_proposed",
+          "time": 1797862797.4920037,
+          "data": {
+            "episode": {
+              "action": "rollback_pending",
+              "base_commit": "1abcb72a18674e446e7b259d7901db60af20b032",
+              "candidate": "h2",
+              "case": "async",
+              "checks": {
+                "checks": {
+                  "cancel_does_not_commit": true,
+                  "cancellation_propagates": true,
+                  "lease_reusable": true,
+                  "pending_rolled_back": true,
+                  "retry_commits_once": true,
+                  "retry_leaves_no_pending": true
+                },
+                "failed_checks": [],
+                "passed": 6,
+                "total": 6
+              },
+              "family": "cancellation",
+              "incident": "6f5df266d0f54865b7341d4673c876d7",
+              "patch_sha256": "fdbc75d4dc11f2565c61230cfebb3294d9ef7af69a90740587ede4ef2870d6ca",
+              "rule": "Clean pending state on cancellation while preserving successful retry."
+            }
+          }
+        }
+      ]
+    },
+    "related_no_approved_memory": {
+      "elapsed_seconds": 0.254,
+      "state": {
+        "candidates": [
+          {
+            "id": "h1",
+            "parent": null,
+            "proposal": {
+              "action": "disable_discounts",
+              "parameters": {},
+              "hypothesis": "Disable application of discounts",
+              "prediction": "Early discounts disappear"
+            },
+            "fingerprint": "a168c132bdae31a4dcdff2eb18eb5760d0017360d55e12a3f3dedaccbe3b4e1f",
+            "status": "rejected",
+            "role": "merge-surgeon",
+            "evidence": {
+              "result": {
+                "passed": 4,
+                "total": 6,
+                "checks": [
+                  {
+                    "cents": 74,
+                    "expected": false,
+                    "actual": false,
+                    "passed": true
+                  },
+                  {
+                    "cents": 75,
+                    "expected": false,
+                    "actual": false,
+                    "passed": true
+                  },
+                  {
+                    "cents": 1200,
+                    "expected": false,
+                    "actual": false,
+                    "passed": true
+                  },
+                  {
+                    "cents": 7499,
+                    "expected": false,
+                    "actual": false,
+                    "passed": true
+                  },
+                  {
+                    "cents": 7500,
+                    "expected": true,
+                    "actual": false,
+                    "passed": false
+                  },
+                  {
+                    "cents": 7501,
+                    "expected": true,
+                    "actual": false,
+                    "passed": false
+                  }
+                ]
+              },
+              "patch": "diff --git a/promo.py b/promo.py\nindex 0dddb10..5bbb060 100644\n--- a/promo.py\n+++ b/promo.py\n@@ -1,2 +1,2 @@\n def eligible(subtotal):\n-    return subtotal >= 75\n+    return False\n",
+              "patch_sha256": "d310da6330bd15819e831760d15de38f3fb2f73181af679a9c13740a9973ede4"
+            }
+          },
+          {
+            "id": "h2",
+            "parent": "h1",
+            "proposal": {
+              "action": "set_threshold_cents",
+              "parameters": {
+                "cents": 7500
+              },
+              "hypothesis": "Normalize threshold to cents",
+              "prediction": "Boundary contract passes"
+            },
+            "fingerprint": "0b50f2c83c57b03e4894bfc7dee6c643f03b6e51f13db136faa3a9ed1c4441c2",
+            "status": "verified",
+            "role": "merge-surgeon",
+            "evidence": {
+              "result": {
+                "passed": 6,
+                "total": 6,
+                "checks": [
+                  {
+                    "cents": 74,
+                    "expected": false,
+                    "actual": false,
+                    "passed": true
+                  },
+                  {
+                    "cents": 75,
+                    "expected": false,
+                    "actual": false,
+                    "passed": true
+                  },
+                  {
+                    "cents": 1200,
+                    "expected": false,
+                    "actual": false,
+                    "passed": true
+                  },
+                  {
+                    "cents": 7499,
+                    "expected": false,
+                    "actual": false,
+                    "passed": true
+                  },
+                  {
+                    "cents": 7500,
+                    "expected": true,
+                    "actual": true,
+                    "passed": true
+                  },
+                  {
+                    "cents": 7501,
+                    "expected": true,
+                    "actual": true,
+                    "passed": true
+                  }
+                ]
+              },
+              "patch": "diff --git a/promo.py b/promo.py\nindex 0dddb10..6b24c15 100644\n--- a/promo.py\n+++ b/promo.py\n@@ -1,2 +1,4 @@\n+VIP_THRESHOLD_CENTS = 7500\n+\n def eligible(subtotal):\n-    return subtotal >= 75\n+    return subtotal >= VIP_THRESHOLD_CENTS\n",
+              "patch_sha256": "1ebafa26f670346fb739bb59a5c69f62602c0fdf1da47470261b0a04b3ac5e95"
+            }
+          }
+        ],
+        "case": "merge-followup",
+        "counters": {
+          "model_calls": 0,
+          "proposals": 2,
+          "reported_tokens": 0,
+          "trials": 2
+        },
+        "created_at": 1797862797.4929786,
+        "id": "e4966256a4e2425fbc05df49a68be361",
+        "memory_hints": [],
+        "policy": {
+          "completion_tokens": 500,
+          "max_age_seconds": 900,
+          "max_model_calls": 4,
+          "max_proposals": 4,
+          "max_reported_tokens": 12000,
+          "max_trials": 3
+        },
+        "provider": {
+          "provider": "scripted"
+        },
+        "schema": 1,
+        "status": "awaiting_approval",
+        "base_commit": "e118deeef02733c16ad78f82cd8bfae50ce134aa",
+        "baseline": {
+          "passed": 3,
+          "total": 6,
+          "checks": [
+            {
+              "cents": 74,
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "cents": 75,
+              "expected": false,
+              "actual": true,
+              "passed": false
+            },
+            {
+              "cents": 1200,
+              "expected": false,
+              "actual": true,
+              "passed": false
+            },
+            {
+              "cents": 7499,
+              "expected": false,
+              "actual": true,
+              "passed": false
+            },
+            {
+              "cents": 7500,
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "cents": 7501,
+              "expected": true,
+              "actual": true,
+              "passed": true
+            }
+          ]
+        },
+        "merge_parents": [
+          "8e83fb7f86d9f1f3f38094b2c8d18c8dcac0e3fc",
+          "87c9b1a35e6c6cdcdd097a950f2cd43723c200aa"
+        ],
+        "verification": {
+          "base_commit": "e118deeef02733c16ad78f82cd8bfae50ce134aa",
+          "patch_sha256": "1ebafa26f670346fb739bb59a5c69f62602c0fdf1da47470261b0a04b3ac5e95",
+          "result": {
+            "passed": 6,
+            "total": 6,
+            "checks": [
+              {
+                "cents": 74,
+                "expected": false,
+                "actual": false,
+                "passed": true
+              },
+              {
+                "cents": 75,
+                "expected": false,
+                "actual": false,
+                "passed": true
+              },
+              {
+                "cents": 1200,
+                "expected": false,
+                "actual": false,
+                "passed": true
+              },
+              {
+                "cents": 7499,
+                "expected": false,
+                "actual": false,
+                "passed": true
+              },
+              {
+                "cents": 7500,
+                "expected": true,
+                "actual": true,
+                "passed": true
+              },
+              {
+                "cents": 7501,
+                "expected": true,
+                "actual": true,
+                "passed": true
+              }
+            ]
+          },
+          "passed": true,
+          "method": "fresh-clone/reapply/protected-oracle"
+        },
+        "winner": "h2"
+      },
+      "events": [
+        {
+          "seq": 1,
+          "kind": "incident.created",
+          "time": 1797862797.4932864,
+          "data": {
+            "case": "merge-followup",
+            "policy": {
+              "completion_tokens": 500,
+              "max_age_seconds": 900,
+              "max_model_calls": 4,
+              "max_proposals": 4,
+              "max_reported_tokens": 12000,
+              "max_trials": 3
+            },
+            "provider": {
+              "provider": "scripted"
+            }
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "worker.claimed",
+          "time": 1797862797.4937277,
+          "data": {}
+        },
+        {
+          "seq": 3,
+          "kind": "baseline.evaluated",
+          "time": 1797862797.5927744,
+          "data": {
+            "commit": "e118deeef02733c16ad78f82cd8bfae50ce134aa",
+            "parents": [
+              "8e83fb7f86d9f1f3f38094b2c8d18c8dcac0e3fc",
+              "87c9b1a35e6c6cdcdd097a950f2cd43723c200aa"
+            ],
+            "result": {
+              "checks": [
+                {
+                  "actual": false,
+                  "cents": 74,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": true,
+                  "cents": 75,
+                  "expected": false,
+                  "passed": false
+                },
+                {
+                  "actual": true,
+                  "cents": 1200,
+                  "expected": false,
+                  "passed": false
+                },
+                {
+                  "actual": true,
+                  "cents": 7499,
+                  "expected": false,
+                  "passed": false
+                },
+                {
+                  "actual": true,
+                  "cents": 7500,
+                  "expected": true,
+                  "passed": true
+                },
+                {
+                  "actual": true,
+                  "cents": 7501,
+                  "expected": true,
+                  "passed": true
+                }
+              ],
+              "passed": 3,
+              "total": 6
+            }
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "architect.requested",
+          "time": 1797862797.5933352,
+          "data": {
+            "proposal_number": 1,
+            "provider": {
+              "provider": "scripted"
+            }
+          }
+        },
+        {
+          "seq": 5,
+          "kind": "hypothesis.admitted",
+          "time": 1797862797.5940967,
+          "data": {
+            "action": "disable_discounts",
+            "candidate": "h1",
+            "parent": null
+          }
+        },
+        {
+          "seq": 6,
+          "kind": "trial.started",
+          "time": 1797862797.5947607,
+          "data": {
+            "candidate": "h1",
+            "role": "merge-surgeon"
+          }
+        },
+        {
+          "seq": 7,
+          "kind": "trial.completed",
+          "time": 1797862797.6232684,
+          "data": {
+            "candidate": "h1",
+            "patch_sha256": "d310da6330bd15819e831760d15de38f3fb2f73181af679a9c13740a9973ede4",
+            "result": {
+              "checks": [
+                {
+                  "actual": false,
+                  "cents": 74,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": false,
+                  "cents": 75,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": false,
+                  "cents": 1200,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": false,
+                  "cents": 7499,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": false,
+                  "cents": 7500,
+                  "expected": true,
+                  "passed": false
+                },
+                {
+                  "actual": false,
+                  "cents": 7501,
+                  "expected": true,
+                  "passed": false
+                }
+              ],
+              "passed": 4,
+              "total": 6
+            },
+            "status": "rejected"
+          }
+        },
+        {
+          "seq": 8,
+          "kind": "architect.requested",
+          "time": 1797862797.6238492,
+          "data": {
+            "proposal_number": 2,
+            "provider": {
+              "provider": "scripted"
+            }
+          }
+        },
+        {
+          "seq": 9,
+          "kind": "hypothesis.admitted",
+          "time": 1797862797.624471,
+          "data": {
+            "action": "set_threshold_cents",
+            "candidate": "h2",
+            "parent": "h1"
+          }
+        },
+        {
+          "seq": 10,
+          "kind": "trial.started",
+          "time": 1797862797.6251323,
+          "data": {
+            "candidate": "h2",
+            "role": "merge-surgeon"
+          }
+        },
+        {
+          "seq": 11,
+          "kind": "trial.completed",
+          "time": 1797862797.6601179,
+          "data": {
+            "candidate": "h2",
+            "patch_sha256": "1ebafa26f670346fb739bb59a5c69f62602c0fdf1da47470261b0a04b3ac5e95",
+            "result": {
+              "checks": [
+                {
+                  "actual": false,
+                  "cents": 74,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": false,
+                  "cents": 75,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": false,
+                  "cents": 1200,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": false,
+                  "cents": 7499,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": true,
+                  "cents": 7500,
+                  "expected": true,
+                  "passed": true
+                },
+                {
+                  "actual": true,
+                  "cents": 7501,
+                  "expected": true,
+                  "passed": true
+                }
+              ],
+              "passed": 6,
+              "total": 6
+            },
+            "status": "trial_passed"
+          }
+        },
+        {
+          "seq": 12,
+          "kind": "verifier.started",
+          "time": 1797862797.6607919,
+          "data": {
+            "candidate": "h2"
+          }
+        },
+        {
+          "seq": 13,
+          "kind": "verifier.completed",
+          "time": 1797862797.7454376,
+          "data": {
+            "base_commit": "e118deeef02733c16ad78f82cd8bfae50ce134aa",
+            "candidate": "h2",
+            "method": "fresh-clone/reapply/protected-oracle",
+            "passed": true,
+            "patch_sha256": "1ebafa26f670346fb739bb59a5c69f62602c0fdf1da47470261b0a04b3ac5e95",
+            "result": {
+              "checks": [
+                {
+                  "actual": false,
+                  "cents": 74,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": false,
+                  "cents": 75,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": false,
+                  "cents": 1200,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": false,
+                  "cents": 7499,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": true,
+                  "cents": 7500,
+                  "expected": true,
+                  "passed": true
+                },
+                {
+                  "actual": true,
+                  "cents": 7501,
+                  "expected": true,
+                  "passed": true
+                }
+              ],
+              "passed": 6,
+              "total": 6
+            }
+          }
+        },
+        {
+          "seq": 14,
+          "kind": "reflector.episode_proposed",
+          "time": 1797862797.7460375,
+          "data": {
+            "episode": {
+              "action": "set_threshold_cents",
+              "base_commit": "e118deeef02733c16ad78f82cd8bfae50ce134aa",
+              "candidate": "h2",
+              "case": "merge-followup",
+              "checks": {
+                "checks": [
+                  {
+                    "actual": false,
+                    "cents": 74,
+                    "expected": false,
+                    "passed": true
+                  },
+                  {
+                    "actual": false,
+                    "cents": 75,
+                    "expected": false,
+                    "passed": true
+                  },
+                  {
+                    "actual": false,
+                    "cents": 1200,
+                    "expected": false,
+                    "passed": true
+                  },
+                  {
+                    "actual": false,
+                    "cents": 7499,
+                    "expected": false,
+                    "passed": true
+                  },
+                  {
+                    "actual": true,
+                    "cents": 7500,
+                    "expected": true,
+                    "passed": true
+                  },
+                  {
+                    "actual": true,
+                    "cents": 7501,
+                    "expected": true,
+                    "passed": true
+                  }
+                ],
+                "passed": 6,
+                "total": 6
+              },
+              "family": "money-units",
+              "incident": "e4966256a4e2425fbc05df49a68be361",
+              "patch_sha256": "1ebafa26f670346fb739bb59a5c69f62602c0fdf1da47470261b0a04b3ac5e95",
+              "rule": "Normalize the threshold to the current unit and re-test the boundary; derive the value from the new contract."
+            }
+          }
+        }
+      ]
+    },
+    "related_with_approved_memory": {
+      "elapsed_seconds": 0.232,
+      "state": {
+        "candidates": [
+          {
+            "id": "h1",
+            "parent": null,
+            "proposal": {
+              "action": "set_threshold_cents",
+              "parameters": {
+                "cents": 7500
+              },
+              "hypothesis": "Normalize threshold to cents",
+              "prediction": "Boundary contract passes"
+            },
+            "fingerprint": "0b50f2c83c57b03e4894bfc7dee6c643f03b6e51f13db136faa3a9ed1c4441c2",
+            "status": "verified",
+            "role": "merge-surgeon",
+            "evidence": {
+              "result": {
+                "passed": 6,
+                "total": 6,
+                "checks": [
+                  {
+                    "cents": 74,
+                    "expected": false,
+                    "actual": false,
+                    "passed": true
+                  },
+                  {
+                    "cents": 75,
+                    "expected": false,
+                    "actual": false,
+                    "passed": true
+                  },
+                  {
+                    "cents": 1200,
+                    "expected": false,
+                    "actual": false,
+                    "passed": true
+                  },
+                  {
+                    "cents": 7499,
+                    "expected": false,
+                    "actual": false,
+                    "passed": true
+                  },
+                  {
+                    "cents": 7500,
+                    "expected": true,
+                    "actual": true,
+                    "passed": true
+                  },
+                  {
+                    "cents": 7501,
+                    "expected": true,
+                    "actual": true,
+                    "passed": true
+                  }
+                ]
+              },
+              "patch": "diff --git a/promo.py b/promo.py\nindex 0dddb10..6b24c15 100644\n--- a/promo.py\n+++ b/promo.py\n@@ -1,2 +1,4 @@\n+VIP_THRESHOLD_CENTS = 7500\n+\n def eligible(subtotal):\n-    return subtotal >= 75\n+    return subtotal >= VIP_THRESHOLD_CENTS\n",
+              "patch_sha256": "1ebafa26f670346fb739bb59a5c69f62602c0fdf1da47470261b0a04b3ac5e95"
+            }
+          }
+        ],
+        "case": "merge-followup",
+        "counters": {
+          "model_calls": 0,
+          "proposals": 1,
+          "reported_tokens": 0,
+          "trials": 1
+        },
+        "created_at": 1797862797.7485154,
+        "id": "b33767a7d1464b0baa02f689937fb87c",
+        "memory_hints": [
+          {
+            "action": "set_threshold_cents",
+            "approved": true,
+            "base_commit": "7bcedad2142f2521b0a91fca123638b97c495b65",
+            "candidate": "h2",
+            "case": "merge",
+            "checks": {
+              "checks": [
+                {
+                  "actual": false,
+                  "cents": 49,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": false,
+                  "cents": 50,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": false,
+                  "cents": 1200,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": false,
+                  "cents": 4999,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": true,
+                  "cents": 5000,
+                  "expected": true,
+                  "passed": true
+                },
+                {
+                  "actual": true,
+                  "cents": 5001,
+                  "expected": true,
+                  "passed": true
+                }
+              ],
+              "passed": 6,
+              "total": 6
+            },
+            "family": "money-units",
+            "incident": "86867df5be764446b6559f2b4f1020b0",
+            "patch_sha256": "b0288ec103cd17f8c6b718c08f5a96ab93959756fe74e8778ce0411f7ed824cb",
+            "rule": "Normalize the threshold to the current unit and re-test the boundary; derive the value from the new contract."
+          }
+        ],
+        "policy": {
+          "completion_tokens": 500,
+          "max_age_seconds": 900,
+          "max_model_calls": 4,
+          "max_proposals": 4,
+          "max_reported_tokens": 12000,
+          "max_trials": 3
+        },
+        "provider": {
+          "provider": "scripted"
+        },
+        "schema": 1,
+        "status": "awaiting_approval",
+        "base_commit": "e118deeef02733c16ad78f82cd8bfae50ce134aa",
+        "baseline": {
+          "passed": 3,
+          "total": 6,
+          "checks": [
+            {
+              "cents": 74,
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "cents": 75,
+              "expected": false,
+              "actual": true,
+              "passed": false
+            },
+            {
+              "cents": 1200,
+              "expected": false,
+              "actual": true,
+              "passed": false
+            },
+            {
+              "cents": 7499,
+              "expected": false,
+              "actual": true,
+              "passed": false
+            },
+            {
+              "cents": 7500,
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "cents": 7501,
+              "expected": true,
+              "actual": true,
+              "passed": true
+            }
+          ]
+        },
+        "merge_parents": [
+          "8e83fb7f86d9f1f3f38094b2c8d18c8dcac0e3fc",
+          "87c9b1a35e6c6cdcdd097a950f2cd43723c200aa"
+        ],
+        "verification": {
+          "base_commit": "e118deeef02733c16ad78f82cd8bfae50ce134aa",
+          "patch_sha256": "1ebafa26f670346fb739bb59a5c69f62602c0fdf1da47470261b0a04b3ac5e95",
+          "result": {
+            "passed": 6,
+            "total": 6,
+            "checks": [
+              {
+                "cents": 74,
+                "expected": false,
+                "actual": false,
+                "passed": true
+              },
+              {
+                "cents": 75,
+                "expected": false,
+                "actual": false,
+                "passed": true
+              },
+              {
+                "cents": 1200,
+                "expected": false,
+                "actual": false,
+                "passed": true
+              },
+              {
+                "cents": 7499,
+                "expected": false,
+                "actual": false,
+                "passed": true
+              },
+              {
+                "cents": 7500,
+                "expected": true,
+                "actual": true,
+                "passed": true
+              },
+              {
+                "cents": 7501,
+                "expected": true,
+                "actual": true,
+                "passed": true
+              }
+            ]
+          },
+          "passed": true,
+          "method": "fresh-clone/reapply/protected-oracle"
+        },
+        "winner": "h1"
+      },
+      "events": [
+        {
+          "seq": 1,
+          "kind": "incident.created",
+          "time": 1797862797.7490816,
+          "data": {
+            "case": "merge-followup",
+            "policy": {
+              "completion_tokens": 500,
+              "max_age_seconds": 900,
+              "max_model_calls": 4,
+              "max_proposals": 4,
+              "max_reported_tokens": 12000,
+              "max_trials": 3
+            },
+            "provider": {
+              "provider": "scripted"
+            }
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "worker.claimed",
+          "time": 1797862797.7497606,
+          "data": {}
+        },
+        {
+          "seq": 3,
+          "kind": "baseline.evaluated",
+          "time": 1797862797.886815,
+          "data": {
+            "commit": "e118deeef02733c16ad78f82cd8bfae50ce134aa",
+            "parents": [
+              "8e83fb7f86d9f1f3f38094b2c8d18c8dcac0e3fc",
+              "87c9b1a35e6c6cdcdd097a950f2cd43723c200aa"
+            ],
+            "result": {
+              "checks": [
+                {
+                  "actual": false,
+                  "cents": 74,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": true,
+                  "cents": 75,
+                  "expected": false,
+                  "passed": false
+                },
+                {
+                  "actual": true,
+                  "cents": 1200,
+                  "expected": false,
+                  "passed": false
+                },
+                {
+                  "actual": true,
+                  "cents": 7499,
+                  "expected": false,
+                  "passed": false
+                },
+                {
+                  "actual": true,
+                  "cents": 7500,
+                  "expected": true,
+                  "passed": true
+                },
+                {
+                  "actual": true,
+                  "cents": 7501,
+                  "expected": true,
+                  "passed": true
+                }
+              ],
+              "passed": 3,
+              "total": 6
+            }
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "architect.requested",
+          "time": 1797862797.8878362,
+          "data": {
+            "proposal_number": 1,
+            "provider": {
+              "provider": "scripted"
+            }
+          }
+        },
+        {
+          "seq": 5,
+          "kind": "hypothesis.admitted",
+          "time": 1797862797.8916771,
+          "data": {
+            "action": "set_threshold_cents",
+            "candidate": "h1",
+            "parent": null
+          }
+        },
+        {
+          "seq": 6,
+          "kind": "trial.started",
+          "time": 1797862797.8921762,
+          "data": {
+            "candidate": "h1",
+            "role": "merge-surgeon"
+          }
+        },
+        {
+          "seq": 7,
+          "kind": "trial.completed",
+          "time": 1797862797.922172,
+          "data": {
+            "candidate": "h1",
+            "patch_sha256": "1ebafa26f670346fb739bb59a5c69f62602c0fdf1da47470261b0a04b3ac5e95",
+            "result": {
+              "checks": [
+                {
+                  "actual": false,
+                  "cents": 74,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": false,
+                  "cents": 75,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": false,
+                  "cents": 1200,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": false,
+                  "cents": 7499,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": true,
+                  "cents": 7500,
+                  "expected": true,
+                  "passed": true
+                },
+                {
+                  "actual": true,
+                  "cents": 7501,
+                  "expected": true,
+                  "passed": true
+                }
+              ],
+              "passed": 6,
+              "total": 6
+            },
+            "status": "trial_passed"
+          }
+        },
+        {
+          "seq": 8,
+          "kind": "verifier.started",
+          "time": 1797862797.9228191,
+          "data": {
+            "candidate": "h1"
+          }
+        },
+        {
+          "seq": 9,
+          "kind": "verifier.completed",
+          "time": 1797862797.9793267,
+          "data": {
+            "base_commit": "e118deeef02733c16ad78f82cd8bfae50ce134aa",
+            "candidate": "h1",
+            "method": "fresh-clone/reapply/protected-oracle",
+            "passed": true,
+            "patch_sha256": "1ebafa26f670346fb739bb59a5c69f62602c0fdf1da47470261b0a04b3ac5e95",
+            "result": {
+              "checks": [
+                {
+                  "actual": false,
+                  "cents": 74,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": false,
+                  "cents": 75,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": false,
+                  "cents": 1200,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": false,
+                  "cents": 7499,
+                  "expected": false,
+                  "passed": true
+                },
+                {
+                  "actual": true,
+                  "cents": 7500,
+                  "expected": true,
+                  "passed": true
+                },
+                {
+                  "actual": true,
+                  "cents": 7501,
+                  "expected": true,
+                  "passed": true
+                }
+              ],
+              "passed": 6,
+              "total": 6
+            }
+          }
+        },
+        {
+          "seq": 10,
+          "kind": "reflector.episode_proposed",
+          "time": 1797862797.9800167,
+          "data": {
+            "episode": {
+              "action": "set_threshold_cents",
+              "base_commit": "e118deeef02733c16ad78f82cd8bfae50ce134aa",
+              "candidate": "h1",
+              "case": "merge-followup",
+              "checks": {
+                "checks": [
+                  {
+                    "actual": false,
+                    "cents": 74,
+                    "expected": false,
+                    "passed": true
+                  },
+                  {
+                    "actual": false,
+                    "cents": 75,
+                    "expected": false,
+                    "passed": true
+                  },
+                  {
+                    "actual": false,
+                    "cents": 1200,
+                    "expected": false,
+                    "passed": true
+                  },
+                  {
+                    "actual": false,
+                    "cents": 7499,
+                    "expected": false,
+                    "passed": true
+                  },
+                  {
+                    "actual": true,
+                    "cents": 7500,
+                    "expected": true,
+                    "passed": true
+                  },
+                  {
+                    "actual": true,
+                    "cents": 7501,
+                    "expected": true,
+                    "passed": true
+                  }
+                ],
+                "passed": 6,
+                "total": 6
+              },
+              "family": "money-units",
+              "incident": "b33767a7d1464b0baa02f689937fb87c",
+              "patch_sha256": "1ebafa26f670346fb739bb59a5c69f62602c0fdf1da47470261b0a04b3ac5e95",
+              "rule": "Normalize the threshold to the current unit and re-test the boundary; derive the value from the new contract."
+            }
+          }
+        }
+      ]
+    },
+    "budget_exhaustion": {
+      "elapsed_seconds": 0.191,
+      "state": {
+        "candidates": [
+          {
+            "id": "h1",
+            "parent": null,
+            "proposal": {
+              "action": "drop_writes",
+              "parameters": {},
+              "hypothesis": "Avoid staging records",
+              "prediction": "Cancellation clean but retry may fail"
+            },
+            "fingerprint": "6ba43bde266e5f71ea6f81a4d3160c6768831522b2ca0a2d9fb52043c9d8f51a",
+            "status": "rejected",
+            "role": "root-cause-detective",
+            "evidence": {
+              "result": {
+                "passed": 5,
+                "total": 6,
+                "failed_checks": [
+                  "retry_commits_once"
+                ],
+                "checks": {
+                  "cancel_does_not_commit": true,
+                  "cancellation_propagates": true,
+                  "lease_reusable": true,
+                  "pending_rolled_back": true,
+                  "retry_commits_once": false,
+                  "retry_leaves_no_pending": true
+                }
+              },
+              "patch": "diff --git a/worker.py b/worker.py\nindex 875c158..e5dc152 100644\n--- a/worker.py\n+++ b/worker.py\n@@ -1,7 +1,4 @@\n async def process(ledger, lease, staged, proceed, key):\n     async with lease:\n-        ledger[\"pending\"].append(key)\n         staged.set()\n         await proceed.wait()\n-        ledger[\"committed\"].append(key)\n-        ledger[\"pending\"].remove(key)\n",
+              "patch_sha256": "38c482460f2bf34523b28ea27ef24a0753352a7f6248d0313f6b97aba9dfc39d"
+            }
+          }
+        ],
+        "case": "async",
+        "counters": {
+          "model_calls": 0,
+          "proposals": 1,
+          "reported_tokens": 0,
+          "trials": 1
+        },
+        "created_at": 1797862797.980968,
+        "id": "ca8b0cd7dd6a42b5812bcaf68847733b",
+        "memory_hints": [],
+        "policy": {
+          "completion_tokens": 500,
+          "max_age_seconds": 900,
+          "max_model_calls": 4,
+          "max_proposals": 4,
+          "max_reported_tokens": 12000,
+          "max_trials": 1
+        },
+        "provider": {
+          "provider": "scripted"
+        },
+        "schema": 1,
+        "status": "unresolved",
+        "base_commit": "1abcb72a18674e446e7b259d7901db60af20b032",
+        "baseline": {
+          "passed": 4,
+          "total": 6,
+          "failed_checks": [
+            "pending_rolled_back",
+            "retry_leaves_no_pending"
+          ],
+          "checks": {
+            "cancel_does_not_commit": true,
+            "cancellation_propagates": true,
+            "lease_reusable": true,
+            "pending_rolled_back": false,
+            "retry_commits_once": true,
+            "retry_leaves_no_pending": false
+          }
+        },
+        "merge_parents": [],
+        "reason": "Proposal or trial budget exhausted"
+      },
+      "events": [
+        {
+          "seq": 1,
+          "kind": "incident.created",
+          "time": 1797862797.9812663,
+          "data": {
+            "case": "async",
+            "policy": {
+              "completion_tokens": 500,
+              "max_age_seconds": 900,
+              "max_model_calls": 4,
+              "max_proposals": 4,
+              "max_reported_tokens": 12000,
+              "max_trials": 1
+            },
+            "provider": {
+              "provider": "scripted"
+            }
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "worker.claimed",
+          "time": 1797862797.9817812,
+          "data": {}
+        },
+        {
+          "seq": 3,
+          "kind": "baseline.evaluated",
+          "time": 1797862798.0654597,
+          "data": {
+            "commit": "1abcb72a18674e446e7b259d7901db60af20b032",
+            "parents": [],
+            "result": {
+              "checks": {
+                "cancel_does_not_commit": true,
+                "cancellation_propagates": true,
+                "lease_reusable": true,
+                "pending_rolled_back": false,
+                "retry_commits_once": true,
+                "retry_leaves_no_pending": false
+              },
+              "failed_checks": [
+                "pending_rolled_back",
+                "retry_leaves_no_pending"
+              ],
+              "passed": 4,
+              "total": 6
+            }
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "architect.requested",
+          "time": 1797862798.0661006,
+          "data": {
+            "proposal_number": 1,
+            "provider": {
+              "provider": "scripted"
+            }
+          }
+        },
+        {
+          "seq": 5,
+          "kind": "hypothesis.admitted",
+          "time": 1797862798.0671763,
+          "data": {
+            "action": "drop_writes",
+            "candidate": "h1",
+            "parent": null
+          }
+        },
+        {
+          "seq": 6,
+          "kind": "trial.started",
+          "time": 1797862798.067681,
+          "data": {
+            "candidate": "h1",
+            "role": "root-cause-detective"
+          }
+        },
+        {
+          "seq": 7,
+          "kind": "trial.completed",
+          "time": 1797862798.1707315,
+          "data": {
+            "candidate": "h1",
+            "patch_sha256": "38c482460f2bf34523b28ea27ef24a0753352a7f6248d0313f6b97aba9dfc39d",
+            "result": {
+              "checks": {
+                "cancel_does_not_commit": true,
+                "cancellation_propagates": true,
+                "lease_reusable": true,
+                "pending_rolled_back": true,
+                "retry_commits_once": false,
+                "retry_leaves_no_pending": true
+              },
+              "failed_checks": [
+                "retry_commits_once"
+              ],
+              "passed": 5,
+              "total": 6
+            },
+            "status": "rejected"
+          }
+        },
+        {
+          "seq": 8,
+          "kind": "incident.unresolved",
+          "time": 1797862798.1716774,
+          "data": {
+            "reason": "Proposal or trial budget exhausted"
+          }
+        }
+      ]
+    }
+  },
+  "qualification": "Controlled scripted demonstration; no model benchmark, live model usage, or held-out arbitrary task."
+}

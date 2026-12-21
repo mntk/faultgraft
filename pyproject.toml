@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "faultgraft"
+version = "0.2.0"
+description = "Human-steerable agent orchestration for evidence-driven engineering investigations"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"]
+authors = [{name = "Ivan Turcinov"}]
+dependencies = []
+keywords = ["agent-orchestration", "debugging", "git", "evaluation", "agent-governance"]
+
+[project.scripts]
+faultgraft = "faultgraft.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["faultgraft*"]

@@ -1,0 +1,8 @@
+flowchart LR
+    Episode["Verified investigation report"] --> Review["Human review and redaction"]
+    Review --> Vault[("Proposed episodic store")]
+    Vault --> Retrieval["Proposed keyword and vector retrieval"]
+    Retrieval --> Hint["Candidate prioritization hint"]
+    Hint --> Check["Run independent contract again"]
+    Check --> Result["New evidence"]
+    Result --> Review
