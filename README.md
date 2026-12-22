@@ -6,7 +6,7 @@ FaultGraft is a local-first, human-steerable orchestration system for debugging 
 
 The control plane owns the investigation lifecycle, tool admission, budgets, candidate lineage, durable state, review and memory. The deliberately small synthetic incidents test those architectural properties without requiring credentials or risking a real repository.
 
-> **Release status: v0.2.0 release candidate (RC2).** Functional local vertical slice; trusted synthetic fixtures only. Default provider is scripted, not an LLM. A separately selected OpenAI-compatible adapter has mocked transport and real loopback HTTP-stub tests, not a live-LLM validation. This is not a production sandbox, autonomous general-purpose debugger, or hosted agent service.
+> **Release status: v0.2.0 release candidate (RC2).** Functional local vertical slice; trusted synthetic fixtures only. Default provider is scripted, not an LLM. The optional OpenAI-compatible adapter has automated loopback-stub coverage and a maintainer-reported live local-model validation on the post-RC2 implementation. This is not a production sandbox, autonomous general-purpose debugger, or hosted agent service.
 
 ## See it work in under a minute
 
@@ -128,7 +128,20 @@ The explicit `openai-compatible` mode sends a bounded synthetic fixture descript
 python -m faultgraft core start --case merge --provider openai-compatible --max-model-calls 3 --max-trials 3
 ```
 
-The API adapter expects a JSON proposal within chat-completions message content and positive `usage.total_tokens` in the response. It refuses incompatible responses instead of silently falling back to scripted behavior. Some providers use different response shapes or token parameters and will not work without another adapter. Remote requests can incur charges. Set `FAULTGRAFT_LOCAL_ONLY=1` when using a local model to reject remote endpoints; this constrains FaultGraft's destination but does not control other applications' network access. Limits are call/dispatch counts and **reported** token limits, not guaranteed provider-side spend caps. No actual LLM endpoint was called for this candidate; the local HTTP integration test uses a stub. See [local-model validation](docs/local-model-validation.md) for a reproducible genuine run.
+The API adapter expects a JSON proposal within chat-completions message content and positive `usage.total_tokens` in the response. It refuses incompatible responses instead of silently falling back to scripted behavior. Some providers use different response shapes or token parameters and will not work without another adapter. Remote requests can incur charges. Set `FAULTGRAFT_LOCAL_ONLY=1` when using a local model to reject remote endpoints; this constrains FaultGraft's destination but does not control other applications' network access. Limits are call/dispatch counts and **reported** token limits, not guaranteed provider-side spend caps. Automated integration tests use a loopback stub; a separate real local-model run is documented below. See [local-model validation](docs/local-model-validation.md) for reproduction instructions.
+
+## Live local-model validation
+
+On 2026-12-22, the maintainer ran the synthetic semantic-merge fixture on Windows using LM Studio and `unsloth/qwen3.5-4b` (non-thinking mode), with `FAULTGRAFT_LOCAL_ONLY=1`. The verified source was the [local-only hardening PR](https://github.com/mntk/faultgraft/pull/1) head `1d298ca4a3ebc90e8a72ff69640162e697d7c984`.
+
+| Evidence | Observed |
+| --- | --- |
+| Real model calls | 1 |
+| Reported tokens | 457 |
+| Fresh-clone verification | Passed (6/6 checks) |
+| Incident status | `awaiting_approval` |
+
+Earlier 500-token thinking-mode responses had no final JSON and were rejected. A non-thinking run with a 1400-token completion limit returned a valid proposal; the verified patch was not automatically approved or applied. These are maintainer-reported aggregate observations on one synthetic fixture, not a general debugging benchmark or a guarantee of network isolation for other applications. See [PR #1](https://github.com/mntk/faultgraft/pull/1) for the recorded evidence and CI limitations.
 
 ## Code map
 
