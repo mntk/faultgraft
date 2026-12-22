@@ -29,7 +29,11 @@ $env:FAULTGRAFT_MODEL = "<exact installed local model identifier>"
 $env:FAULTGRAFT_LOCAL_ONLY = "1"
 Remove-Item Env:FAULTGRAFT_API_KEY -ErrorAction SilentlyContinue
 $env:FAULTGRAFT_MODEL_TIMEOUT_SECONDS = "300"
+# Optional: explicitly disable reasoning on compatible servers such as LM Studio.
+$env:FAULTGRAFT_MODEL_REASONING_EFFORT = "none"
 ```
+
+The reasoning setting is opt-in and forwarded as `reasoning_effort: none` in the chat-completions request. Unset it for servers that do not support this parameter (`Remove-Item Env:FAULTGRAFT_MODEL_REASONING_EFFORT -ErrorAction SilentlyContinue`). A server can ignore or reject the parameter; the provider never relaxes proposal validation.
 
 If LM Studio authentication is enabled, its token is sent only to the loopback
 endpoint. Do not send or commit the token. FaultGraft's local-only switch
