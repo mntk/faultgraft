@@ -7,24 +7,36 @@ endpoint and returning positive `usage.total_tokens` on each response.
 ## Windows PowerShell
 
 1. Extract the RC2 archive and open PowerShell in its `faultgraft` directory.
-2. Start your installed local model server (for example Ollama or LM Studio).
-   Keep the server on loopback; do not expose it on your network. Load or select
-   a locally stored model. Choose its exact model identifier, not a cloud-model
-   alias. To check Ollama's installed model identifiers, run `ollama list`.
-3. Configure the endpoint and model. This example uses the standard Ollama
-   loopback endpoint. LM Studio commonly uses port 1234 instead.
+2. In LM Studio, download the model while online, then load the local model in
+   the Developer tab. Turn **Serve on Local Network** off. Do not select a
+   cloud model or enable remote MCP tools. For a strict offline validation,
+   disconnect the computer from the internet after the model is downloaded.
+   LM Studio's local server works offline once model files are present.
+3. Start the server bound to localhost. In LM Studio's Developer settings,
+   confirm the server URL is `http://127.0.0.1:1234`; or use the CLI:
 
 ```powershell
-$env:FAULTGRAFT_MODEL_BASE_URL = "http://127.0.0.1:11434/v1"
+lms server start --bind 127.0.0.1 --port 1234
+```
+
+4. Configure FaultGraft for local-only requests. The local-only guard rejects
+   any endpoint that is not loopback before sending a request. Use the exact
+   model identifier shown in LM Studio's Developer page.
+
+```powershell
+$env:FAULTGRAFT_MODEL_BASE_URL = "http://127.0.0.1:1234/v1"
 $env:FAULTGRAFT_MODEL = "<exact installed local model identifier>"
+$env:FAULTGRAFT_LOCAL_ONLY = "1"
 Remove-Item Env:FAULTGRAFT_API_KEY -ErrorAction SilentlyContinue
 $env:FAULTGRAFT_MODEL_TIMEOUT_SECONDS = "180"
 ```
 
-If your local server requires authentication, configure it in the local
-environment. Do not send or commit the credential.
+If LM Studio authentication is enabled, its token is sent only to the loopback
+endpoint. Do not send or commit the token. FaultGraft's local-only switch
+constrains the configured inference destination; it does not firewall other
+software running on the computer.
 
-4. Run the controlled incident using a separate local database:
+5. Run the controlled incident using a separate local database:
 
 ```powershell
 New-Item -ItemType Directory -Force .faultgraft | Out-Null
@@ -33,7 +45,7 @@ python -m faultgraft core --db .faultgraft/local-model-validation.sqlite3 start 
 
 The captured JSON is local, ignored by Git, and may contain model-generated text. Review it before sharing.
 
-5. In another terminal, to inspect the incident in the monitor:
+6. In another terminal, to inspect the incident in the monitor:
 
 ```powershell
 python -m faultgraft core --db .faultgraft/local-model-validation.sqlite3 serve
@@ -58,8 +70,12 @@ is made. The local model may take time to load or may return unsupported
 format/usage fields.
 
 Do not upload the database, raw credentials, local paths or private prompt
-data. Share only inspected, sanitized synthetic incident evidence. A genuine
-successful trace is not a claim that the system can debug arbitrary software.
+data. Share only inspected, sanitized synthetic incident evidence. The model
+download is an internet transfer, but prompts and inference remain local when
+using the loopback endpoint. For a stronger no-network guarantee during the
+validation itself, disconnect from the internet after downloading the model.
+A genuine successful trace is not a claim that the system can debug arbitrary
+software.
 
 Provider reference: [Ollama OpenAI-compatible chat completions](https://docs.ollama.com/api/openai-chat-completions)
 and [LM Studio OpenAI-compatible endpoints](https://lmstudio.ai/docs/developer/openai-compat).
