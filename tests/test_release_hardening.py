@@ -61,7 +61,7 @@ def local_endpoint(body, *, redirect=False):
         env = {
             "FAULTGRAFT_MODEL_BASE_URL": f"http://127.0.0.1:{server.server_port}/v1",
             "FAULTGRAFT_MODEL": "local-test-stub", "FAULTGRAFT_API_KEY": DUMMY_KEY,
-            "FAULTGRAFT_LOCAL_ONLY": "1",
+            "FAULTGRAFT_LOCAL_ONLY": "1", "FAULTGRAFT_MODEL_REASONING_EFFORT": "",
             "http_proxy": "http://127.0.0.1:1", "HTTP_PROXY": "http://127.0.0.1:1",
             "NO_PROXY": "", "no_proxy": "", "FAULTGRAFT_MODEL_TIMEOUT_SECONDS": "120",
         }
@@ -124,11 +124,30 @@ class ReleaseHardening(unittest.TestCase):
         self.assertEqual(path, "/v1/chat/completions")
         self.assertEqual(authorization, "Bearer " + DUMMY_KEY)
         self.assertEqual(payload["model"], "local-test-stub")
+        self.assertNotIn("reasoning_effort", payload)
+        self.assertNotIn("reasoning_effort", s["provider"])
         self.assertNotIn(DUMMY_KEY, json.dumps(payload))
         self.assertNotIn(DUMMY_KEY, json.dumps(s))
         self.assertNotIn(DUMMY_KEY, json.dumps(self.db.events(s["id"])))
         with patch.dict(os.environ, {"FAULTGRAFT_API_KEY": DUMMY_KEY}):
             self.assertNotIn("FAULTGRAFT_API_KEY", Runner(self.root / "hooks").env)
+
+    def test_opt_in_reasoning_effort_reaches_local_endpoint_and_summary(self):
+        from evals.run_local import summary
+        with local_endpoint(answer()) as hits:
+            with patch.dict(os.environ, {"FAULTGRAFT_MODEL_REASONING_EFFORT": "none"}):
+                s = begin(self.db, "merge", "openai-compatible")
+        self.assertEqual(s["status"], "awaiting_approval")
+        self.assertEqual(hits[0][2]["reasoning_effort"], "none")
+        self.assertEqual(s["provider"]["reasoning_effort"], "none")
+        self.assertEqual(summary(s, self.db.events(s["id"]), 0.1)["reasoning_effort"], "none")
+
+    def test_invalid_reasoning_effort_fails_before_dispatch(self):
+        with local_endpoint(answer()) as hits:
+            with patch.dict(os.environ, {"FAULTGRAFT_MODEL_REASONING_EFFORT": "invalid"}):
+                with self.assertRaisesRegex(ControlError, "must be empty or none"):
+                    OpenAICompatible()
+        self.assertEqual(hits, [])
 
     def test_timeout_configuration_is_bounded_and_part_of_provider_identity(self):
         env = {"FAULTGRAFT_MODEL_BASE_URL":"http://127.0.0.1:11434/v1",
