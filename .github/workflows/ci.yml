@@ -47,10 +47,10 @@ jobs:
           python -m pip install playwright==1.62.0
           python -m playwright install --with-deps chromium
       - name: Validate monitor and capture screenshots
-        run: python evals/capture_monitor.py
+        run: python evals/capture_monitor.py --output monitor-screenshots
       - name: Upload actual scripted monitor evidence
         uses: actions/upload-artifact@v4
         with:
           name: scripted-monitor-screenshots
-          path: .faultgraft/screenshots/*.png
+          path: monitor-screenshots/*.png
           if-no-files-found: error
