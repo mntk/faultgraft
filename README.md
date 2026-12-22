@@ -121,13 +121,14 @@ The explicit `openai-compatible` mode sends a bounded synthetic fixture descript
 - `FAULTGRAFT_MODEL_BASE_URL`: HTTPS endpoint base including its version path, or HTTP loopback endpoint for a local model.
 - `FAULTGRAFT_MODEL`: exact model identifier accepted by your endpoint.
 - `FAULTGRAFT_API_KEY`: optional credential; required if your provider requires it. Never commit it.
+- `FAULTGRAFT_LOCAL_ONLY=1`: optional fail-closed privacy guard that rejects any non-loopback inference endpoint before a request is made.
 - `FAULTGRAFT_MODEL_TIMEOUT_SECONDS`: optional socket I/O timeout (1–300 seconds). Defaults to 120 for loopback HTTP and 20 for HTTPS; this is not a hard end-to-end deadline.
 
 ```bash
 python -m faultgraft core start --case merge --provider openai-compatible --max-model-calls 3 --max-trials 3
 ```
 
-The API adapter expects a JSON proposal within chat-completions message content and positive `usage.total_tokens` in the response. It refuses incompatible responses instead of silently falling back to scripted behavior. Some providers use different response shapes or token parameters and will not work without another adapter. Network requests can incur charges. Limits are call/dispatch counts and **reported** token limits, not guaranteed provider-side spend caps. No actual LLM endpoint was called for this candidate; the local HTTP integration test uses a stub. See [local-model validation](docs/local-model-validation.md) for a reproducible genuine run.
+The API adapter expects a JSON proposal within chat-completions message content and positive `usage.total_tokens` in the response. It refuses incompatible responses instead of silently falling back to scripted behavior. Some providers use different response shapes or token parameters and will not work without another adapter. Remote requests can incur charges. Set `FAULTGRAFT_LOCAL_ONLY=1` when using a local model to reject remote endpoints; this constrains FaultGraft's destination but does not control other applications' network access. Limits are call/dispatch counts and **reported** token limits, not guaranteed provider-side spend caps. No actual LLM endpoint was called for this candidate; the local HTTP integration test uses a stub. See [local-model validation](docs/local-model-validation.md) for a reproducible genuine run.
 
 ## Code map
 

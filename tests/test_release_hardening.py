@@ -60,6 +60,7 @@ def local_endpoint(body, *, redirect=False):
         env = {
             "FAULTGRAFT_MODEL_BASE_URL": f"http://127.0.0.1:{server.server_port}/v1",
             "FAULTGRAFT_MODEL": "local-test-stub", "FAULTGRAFT_API_KEY": DUMMY_KEY,
+            "FAULTGRAFT_LOCAL_ONLY": "1",
             "http_proxy": "http://127.0.0.1:1", "HTTP_PROXY": "http://127.0.0.1:1",
             "NO_PROXY": "", "no_proxy": "", "FAULTGRAFT_MODEL_TIMEOUT_SECONDS": "120",
         }
@@ -113,12 +114,28 @@ class ReleaseHardening(unittest.TestCase):
 
     def test_timeout_configuration_is_bounded_and_part_of_provider_identity(self):
         env = {"FAULTGRAFT_MODEL_BASE_URL":"http://127.0.0.1:11434/v1",
-               "FAULTGRAFT_MODEL":"local-test", "FAULTGRAFT_MODEL_TIMEOUT_SECONDS":"180"}
+               "FAULTGRAFT_MODEL":"local-test", "FAULTGRAFT_MODEL_TIMEOUT_SECONDS":"180",
+               "FAULTGRAFT_LOCAL_ONLY":"1"}
         with patch.dict(os.environ, env):
             self.assertEqual(OpenAICompatible().identity()["socket_timeout_seconds"], 180)
+            self.assertTrue(OpenAICompatible().identity()["local_only"])
             with patch.dict(os.environ, {"FAULTGRAFT_MODEL_TIMEOUT_SECONDS":"301"}):
                 with self.assertRaises(ControlError):
                     OpenAICompatible()
+
+    def test_local_only_rejects_remote_endpoint_before_dispatch(self):
+        env = {"FAULTGRAFT_MODEL_BASE_URL":"https://model.example/v1",
+               "FAULTGRAFT_MODEL":"local-test", "FAULTGRAFT_LOCAL_ONLY":"1"}
+        with patch.dict(os.environ, env):
+            with self.assertRaisesRegex(ControlError, "loopback"):
+                OpenAICompatible()
+
+    def test_local_only_setting_rejects_ambiguous_values(self):
+        env = {"FAULTGRAFT_MODEL_BASE_URL":"http://127.0.0.1:1234/v1",
+               "FAULTGRAFT_MODEL":"local-test", "FAULTGRAFT_LOCAL_ONLY":"yes"}
+        with patch.dict(os.environ, env):
+            with self.assertRaisesRegex(ControlError, "must be 0 or 1"):
+                OpenAICompatible()
 
     def test_http_redirect_is_not_followed(self):
         with local_endpoint(b"", redirect=True) as hits:

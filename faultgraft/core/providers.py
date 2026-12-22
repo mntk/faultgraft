@@ -64,16 +64,25 @@ class OpenAICompatible:
         self.model = os.environ.get("FAULTGRAFT_MODEL", "").strip()
         base = os.environ.get("FAULTGRAFT_MODEL_BASE_URL", "").rstrip("/")
         self.key = os.environ.get("FAULTGRAFT_API_KEY", "")
+        local_only_setting = os.environ.get("FAULTGRAFT_LOCAL_ONLY", "").strip()
+        if local_only_setting not in ("", "0", "1"):
+            raise ControlError("FAULTGRAFT_LOCAL_ONLY must be 0 or 1")
+        self.local_only = local_only_setting == "1"
         try:
             url = urlparse(base)
             # Accessing port validates the endpoint before any dispatch.
             url.port
+            loopback = url.hostname in ("localhost", "127.0.0.1", "::1")
             valid = (url.scheme == "https" and url.hostname or
-                     url.scheme == "http" and url.hostname in ("localhost", "127.0.0.1", "::1"))
+                     url.scheme == "http" and loopback)
+            if self.local_only and not loopback:
+                valid = False
             if not valid or url.username or url.password or url.query or url.fragment or not self.model:
                 raise ValueError
         except ValueError:
-            raise ControlError("Configure model and HTTPS or loopback base URL") from None
+            message = ("Local-only mode requires a loopback model endpoint" if self.local_only else
+                       "Configure model and HTTPS or loopback base URL")
+            raise ControlError(message) from None
         self.url = base + "/chat/completions"
         self.loopback_http = url.scheme == "http"
         try:
@@ -86,7 +95,8 @@ class OpenAICompatible:
         self.transport = transport or self._request
 
     def identity(self):
-        return {"provider": self.name, "model": self.model, "endpoint_sha256": digest(self.url), "socket_timeout_seconds": self.timeout}
+        return {"provider": self.name, "model": self.model, "endpoint_sha256": digest(self.url),
+                "socket_timeout_seconds": self.timeout, "local_only": self.local_only}
 
     def _request(self, payload):
         headers = {"Content-Type": "application/json"}
