@@ -80,6 +80,23 @@ class ReleaseHardening(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.db = Store(self.root / "state.sqlite")
 
+    def test_sanitized_local_validation_aggregate(self):
+        from evals.run_local import summary, passed
+        with local_endpoint(answer()):
+            state = begin(self.db, "merge", "openai-compatible")
+        record = summary(state, self.db.events(state["id"]), 0.1)
+        self.assertTrue(passed(record))
+        self.assertEqual(record["checks_passed"], 6)
+        self.assertNotIn(DUMMY_KEY, json.dumps(record))
+        self.assertNotIn("endpoint_sha256", record)
+        self.assertNotIn("id", record)
+        with local_endpoint(answer(content="not JSON")):
+            state = begin(self.db, "merge", "openai-compatible", Policy(max_model_calls=1))
+        failed = summary(state, self.db.events(state["id"]), 0.1)
+        self.assertFalse(passed(failed))
+        self.assertEqual(failed["policy_rejected_proposals"], 1)
+        self.assertEqual(failed["trial_dispatches"], 0)
+
     def test_text_validation_uses_raw_length_and_valid_unicode(self):
         for bad in [dict(GOOD, hypothesis=" " * 1200 + "a"),
                     dict(GOOD, prediction="\ud800"),
