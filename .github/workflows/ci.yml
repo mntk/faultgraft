@@ -31,3 +31,26 @@ jobs:
         run: python -m faultgraft --case async
       - name: Reproduce bounded Core evaluation
         run: python evals/run.py
+  monitor:
+    name: Browser monitor evidence (scripted)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install optional browser test tooling
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Validate monitor and capture screenshots
+        run: python evals/capture_monitor.py
+      - name: Upload actual scripted monitor evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: scripted-monitor-screenshots
+          path: .faultgraft/screenshots/*.png
+          if-no-files-found: error
