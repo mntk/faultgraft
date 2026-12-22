@@ -92,11 +92,17 @@ class OpenAICompatible:
                 raise ValueError
         except ValueError:
             raise ControlError("Model socket timeout must be between 1 and 300 seconds") from None
+        self.reasoning_effort = os.environ.get("FAULTGRAFT_MODEL_REASONING_EFFORT", "").strip()
+        if self.reasoning_effort not in ("", "none"):
+            raise ControlError("FAULTGRAFT_MODEL_REASONING_EFFORT must be empty or none")
         self.transport = transport or self._request
 
     def identity(self):
-        return {"provider": self.name, "model": self.model, "endpoint_sha256": digest(self.url),
-                "socket_timeout_seconds": self.timeout, "local_only": self.local_only}
+        identity = {"provider": self.name, "model": self.model, "endpoint_sha256": digest(self.url),
+                    "socket_timeout_seconds": self.timeout, "local_only": self.local_only}
+        if self.reasoning_effort:
+            identity["reasoning_effort"] = self.reasoning_effort
+        return identity
 
     def _request(self, payload):
         headers = {"Content-Type": "application/json"}
@@ -126,6 +132,8 @@ class OpenAICompatible:
              "Use only listed actions. Do not output code. Consider failed experiments and avoid repeats. "
              "Hypothesis and prediction must be nonempty strings."},
             {"role": "user", "content": json.dumps(context)}]}
+        if self.reasoning_effort:
+            payload["reasoning_effort"] = self.reasoning_effort
         try:
             answer = self.transport(payload)
             tokens = answer["usage"]["total_tokens"]
