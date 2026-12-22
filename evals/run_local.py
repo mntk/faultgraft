@@ -26,6 +26,7 @@ def summary(state, events, elapsed):
         "provider": state["provider"]["provider"],
         "model": state["provider"].get("model"),
         "local_only": state["provider"].get("local_only") is True,
+        "reasoning_effort": state["provider"].get("reasoning_effort"),
         "status": state["status"],
         "model_calls": counts["model_calls"],
         "reported_tokens": counts["reported_tokens"],
