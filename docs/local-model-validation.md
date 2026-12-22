@@ -6,7 +6,7 @@ endpoint and returning positive `usage.total_tokens` on each response.
 
 ## Windows PowerShell
 
-1. Extract the RC2 archive and open PowerShell in its `faultgraft` directory.
+1. Clone the current `main` branch (including local-only hardening) and open PowerShell in its `faultgraft` directory. The original RC2 tag predates this guard.
 2. In LM Studio, download the model while online, then load the local model in
    the Developer tab. Turn **Serve on Local Network** off. Do not select a
    cloud model or enable remote MCP tools. For a strict offline validation,
@@ -28,7 +28,7 @@ $env:FAULTGRAFT_MODEL_BASE_URL = "http://127.0.0.1:1234/v1"
 $env:FAULTGRAFT_MODEL = "<exact installed local model identifier>"
 $env:FAULTGRAFT_LOCAL_ONLY = "1"
 Remove-Item Env:FAULTGRAFT_API_KEY -ErrorAction SilentlyContinue
-$env:FAULTGRAFT_MODEL_TIMEOUT_SECONDS = "180"
+$env:FAULTGRAFT_MODEL_TIMEOUT_SECONDS = "300"
 ```
 
 If LM Studio authentication is enabled, its token is sent only to the loopback
@@ -36,11 +36,11 @@ endpoint. Do not send or commit the token. FaultGraft's local-only switch
 constrains the configured inference destination; it does not firewall other
 software running on the computer.
 
-5. Run the controlled incident using a separate local database:
+5. Run the controlled incident using a separate local database. For Qwen3.5-4B, disable thinking if the installed model exposes that option; this keeps the response focused on the required final JSON. The observed successful run used a completion limit of 1400 tokens. Other models may require different limits.
 
 ```powershell
 New-Item -ItemType Directory -Force .faultgraft | Out-Null
-python -m faultgraft core --db .faultgraft/local-model-validation.sqlite3 start --case merge --provider openai-compatible --max-proposals 3 --max-model-calls 3 --max-trials 3 --completion-tokens 500 --max-reported-tokens 12000 --max-age-seconds 900 | Tee-Object -FilePath .faultgraft/local-model-validation.json
+python -m faultgraft core --db .faultgraft/local-model-validation.sqlite3 start --case merge --provider openai-compatible --max-proposals 3 --max-model-calls 3 --max-trials 3 --completion-tokens 1400 --max-reported-tokens 12000 --max-age-seconds 1200 | Tee-Object -FilePath .faultgraft/local-model-validation.json
 ```
 
 The captured JSON is local, ignored by Git, and may contain model-generated text. Review it before sharing.
@@ -52,6 +52,10 @@ python -m faultgraft core --db .faultgraft/local-model-validation.sqlite3 serve
 ```
 
 Open http://127.0.0.1:8765 locally.
+
+## Recorded maintainer validation
+
+On 2026-12-22, a Windows/LM Studio run with `unsloth/qwen3.5-4b`, local-only mode and non-thinking generation recorded one call, 457 reported tokens, successful independent verification (6/6 checks) and `awaiting_approval`. The maintainer confirmed the tested checkout as the [PR #1](https://github.com/mntk/faultgraft/pull/1) head `1d298ca4a3ebc90e8a72ff69640162e697d7c984`. Initial thinking-mode attempts with 500 completion tokens reached their length limit without final JSON; retain such unresolved incidents rather than replacing them with scripted evidence. The successful run was not independently replayed and is specific to the synthetic fixture.
 
 ## Pass criteria
 
