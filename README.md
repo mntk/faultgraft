@@ -37,7 +37,9 @@ python -m faultgraft core serve
 
 Open [http://127.0.0.1:8765](http://127.0.0.1:8765) to see persisted live state, hypothesis lineage, rejected candidates, evidence and events. The page polls every two seconds and is read-only. Approval and abort remain CLI actions. Do not expose this port to the internet.
 
-![FaultGraft incident monitor: real incident state, hypothesis lineage (rejected → verified candidates), fresh-clone verification result and the ordered event journal](docs/assets/monitor.png)
+![Original scripted incident monitor capture: rejected candidate, verified candidate and independent verification](docs/assets/monitor.png)
+
+*Original scripted demo capture (zero model calls), not a screenshot of LM Studio.* The browser test in `evals/capture_monitor.py` reproduces both actual local fixtures and captures their monitor screens. The [CI runs](https://github.com/mntk/faultgraft/actions/workflows/ci.yml) retain the generated `scripted-monitor-screenshots` artifact when the browser check succeeds.
 
 To exercise human controls, substitute the actual incident ID printed by the CLI for ID below:
 
@@ -145,10 +147,11 @@ On 2026-12-22, the maintainer ran the synthetic semantic-merge fixture on Window
 | --- | --- |
 | Real model calls | 1 |
 | Reported tokens | 457 |
+| LM Studio reported model processing time | 21.587 s |
 | Fresh-clone verification | Passed (6/6 checks) |
 | Incident status | `awaiting_approval` |
 
-Earlier 500-token thinking-mode responses had no final JSON and were rejected. A non-thinking run with a 1400-token completion limit returned a valid proposal; the verified patch was not automatically approved or applied. These are maintainer-reported aggregate observations on one synthetic fixture, not a general debugging benchmark or a guarantee of network isolation for other applications. See [PR #1](https://github.com/mntk/faultgraft/pull/1) for the recorded evidence and CI limitations.
+Earlier 500-token thinking-mode responses reached the length limit with empty final content. FaultGraft rejects invalid proposal schema before trial dispatch; the earlier run journal was not collected, so its rejection count is unknown. A non-thinking run with a 1400-token completion limit returned a valid proposal; the verified patch was not automatically approved or applied. These are maintainer-reported aggregate observations on one synthetic fixture, not a general debugging benchmark or a guarantee of network isolation for other applications. See the [sanitized local-model evidence](evals/local-model-validation.json), [reproduction guide](docs/local-model-validation.md), and [PR #1](https://github.com/mntk/faultgraft/pull/1). A new live run is required to validate a later revision.
 
 ## Design tradeoffs & lessons learned
 
