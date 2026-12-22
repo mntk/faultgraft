@@ -106,7 +106,7 @@ class OpenAICompatible:
         try:
             # HTTP loopback traffic must not pass through a configured external proxy.
             handlers = [NoRedirect()]
-            if self.loopback_http:
+            if self.loopback_http or self.local_only:
                 handlers.append(ProxyHandler({}))
             with build_opener(*handlers).open(request, timeout=self.timeout) as response:
                 raw = response.read(262145)

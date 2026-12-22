@@ -2,34 +2,34 @@
 
 This run is intentionally **not** part of the ordinary offline CI suite. It
 requires a resident local model server offering the compatible chat completions
-endpoint and returning positive \`usage.total_tokens\` on each response.
+endpoint and returning positive `usage.total_tokens` on each response.
 
 ## Windows PowerShell
 
-1. Extract the RC2 archive and open PowerShell in its \`faultgraft\` directory.
+1. Extract the RC2 archive and open PowerShell in its `faultgraft` directory.
 2. In LM Studio, download the model while online, then load the local model in
    the Developer tab. Turn **Serve on Local Network** off. Do not select a
    cloud model or enable remote MCP tools. For a strict offline validation,
    disconnect the computer from the internet after the model is downloaded.
    LM Studio's local server works offline once model files are present.
 3. Start the server bound to localhost. In LM Studio's Developer settings,
-   confirm the server URL is \`http://127.0.0.1:1234\`; or use the CLI:
+   confirm the server URL is `http://127.0.0.1:1234`; or use the CLI:
 
-\`\`\`powershell
+```powershell
 lms server start --bind 127.0.0.1 --port 1234
-\`\`\`
+```
 
 4. Configure FaultGraft for local-only requests. The local-only guard rejects
    any endpoint that is not loopback before sending a request. Use the exact
    model identifier shown in LM Studio's Developer page.
 
-\`\`\`powershell
+```powershell
 $env:FAULTGRAFT_MODEL_BASE_URL = "http://127.0.0.1:1234/v1"
 $env:FAULTGRAFT_MODEL = "<exact installed local model identifier>"
 $env:FAULTGRAFT_LOCAL_ONLY = "1"
 Remove-Item Env:FAULTGRAFT_API_KEY -ErrorAction SilentlyContinue
 $env:FAULTGRAFT_MODEL_TIMEOUT_SECONDS = "180"
-\`\`\`
+```
 
 If LM Studio authentication is enabled, its token is sent only to the loopback
 endpoint. Do not send or commit the token. FaultGraft's local-only switch
@@ -38,29 +38,29 @@ software running on the computer.
 
 5. Run the controlled incident using a separate local database:
 
-\`\`\`powershell
+```powershell
 New-Item -ItemType Directory -Force .faultgraft | Out-Null
 python -m faultgraft core --db .faultgraft/local-model-validation.sqlite3 start --case merge --provider openai-compatible --max-proposals 3 --max-model-calls 3 --max-trials 3 --completion-tokens 500 --max-reported-tokens 12000 --max-age-seconds 900 | Tee-Object -FilePath .faultgraft/local-model-validation.json
-\`\`\`
+```
 
 The captured JSON is local, ignored by Git, and may contain model-generated text. Review it before sharing.
 
 6. In another terminal, to inspect the incident in the monitor:
 
-\`\`\`powershell
+```powershell
 python -m faultgraft core --db .faultgraft/local-model-validation.sqlite3 serve
-\`\`\`
+```
 
 Open http://127.0.0.1:8765 locally.
 
 ## Pass criteria
 
-- Provider is explicitly \`openai-compatible\` and the model identifier is
+- Provider is explicitly `openai-compatible` and the model identifier is
   correct.
 - At least one real model call and positive reported tokens are recorded.
 - Any invalid proposal, duplicate or unverified candidate is rejected.
 - Successful fresh-clone verification shows six passing checks and the incident
-  reaches \`awaiting_approval\`, not automatic patch approval.
+  reaches `awaiting_approval`, not automatic patch approval.
 - A failed or unresolved run is retained honestly; it is not replaced with a
   scripted run. If no candidate verifies, inspect the evidence and model
   compatibility before deciding whether to rerun.
