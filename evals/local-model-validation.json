@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "kind": "maintainer-reported local integration validation",
+  "date": "2026-12-22",
+  "source_revision": "1d298ca4a3ebc90e8a72ff69640162e697d7c984",
+  "model": "unsloth/qwen3.5-4b",
+  "runtime": "LM Studio",
+  "local_only": true,
+  "fixture": "discount threshold unit conversion",
+  "successful_run": {
+    "model_calls": 1,
+    "prompt_tokens": 288,
+    "completion_tokens": 169,
+    "reported_tokens": 457,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "provider_reported_total_ms": 21587.22,
+    "proposal": {
+      "action": "set_threshold_cents",
+      "parameters": {
+        "cents": 5000
+      }
+    },
+    "verification": {
+      "passed": true,
+      "checks_passed": 6,
+      "checks_total": 6
+    },
+    "status": "awaiting_approval"
+  },
+  "earlier_observations": {
+    "incomplete_response_observed": true,
+    "finish_reason": "length",
+    "max_tokens": 500,
+    "final_content_empty": true,
+    "provider_reported_total_ms": 79465.48,
+    "aggregate_invalid_json_rate": null,
+    "control_plane_rejection_event_count": null
+  },
+  "limitations": [
+    "Sanitized from maintainer-provided local logs and CLI output, not independently rerun in CI.",
+    "Timing is LM Studio reported model processing time, not end-to-end control-plane latency.",
+    "Earlier thinking-mode response exhausted its budget; the event count and complete denominator were not collected.",
+    "This is one successful fixture, not a general model benchmark or evidence of an approved/applied patch."
+  ]
+}
