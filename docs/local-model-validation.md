@@ -53,6 +53,19 @@ python -m faultgraft core --db .faultgraft/local-model-validation.sqlite3 serve
 
 Open http://127.0.0.1:8765 locally.
 
+## Repeatable aggregate-only validation
+
+After configuring the same local-only environment variables above, use a fresh database and run the validation command. It exits 0 **only** when at least one real model call, positive reported tokens, 6/6 independent checks, local-only mode and awaiting approval are recorded. It does not silently substitute the scripted provider.
+
+```powershell
+$db = ".faultgraft/revalidation-" + [guid]::NewGuid().ToString('N') + ".sqlite3"
+python evals/run_local.py --db $db
+if ($LASTEXITCODE -ne 0) { Write-Warning "Validation did not pass; keep the local evidence." }
+git rev-parse HEAD
+```
+
+Use the printed aggregate and revision for review; do not share the database. The result counts policy rejections from the actual event journal (not inferred from token usage). To inspect the state, run `python -m faultgraft core --db $db serve` in the same shell after validation. If capturing the monitor, verify that the screenshot contains only synthetic fixture data and no private prompts or credentials.
+
 ## Recorded maintainer validation
 
 On 2026-12-22, a Windows/LM Studio run with `unsloth/qwen3.5-4b`, local-only mode and non-thinking generation recorded one call, 457 reported tokens, successful independent verification (6/6 checks) and `awaiting_approval`. The maintainer confirmed the tested checkout as the [PR #1](https://github.com/mntk/faultgraft/pull/1) head `1d298ca4a3ebc90e8a72ff69640162e697d7c984`. Initial thinking-mode attempts with 500 completion tokens reached their length limit without final JSON; retain such unresolved incidents rather than replacing them with scripted evidence. The successful run was not independently replayed and is specific to the synthetic fixture.
