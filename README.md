@@ -12,7 +12,14 @@ The control plane owns the investigation lifecycle, tool admission, budgets, can
 
 Prerequisites: Python 3.10+ and Git on PATH. No runtime third-party dependencies, Docker, API keys, or network access required for scripted runs.
 
-From the extracted repository root:
+Clone the current main branch and run from the repository root:
+
+```bash
+git clone https://github.com/mntk/faultgraft.git
+cd faultgraft
+```
+
+The [v0.2.0-rc.2 release](https://github.com/mntk/faultgraft/releases/tag/v0.2.0-rc.2) predates the local-only hardening on `main`.
 
 ```bash
 python -m faultgraft core start --case merge
@@ -142,6 +149,12 @@ On 2026-12-22, the maintainer ran the synthetic semantic-merge fixture on Window
 | Incident status | `awaiting_approval` |
 
 Earlier 500-token thinking-mode responses had no final JSON and were rejected. A non-thinking run with a 1400-token completion limit returned a valid proposal; the verified patch was not automatically approved or applied. These are maintainer-reported aggregate observations on one synthetic fixture, not a general debugging benchmark or a guarantee of network isolation for other applications. See [PR #1](https://github.com/mntk/faultgraft/pull/1) for the recorded evidence and CI limitations.
+
+## Design tradeoffs & lessons learned
+
+- A valid Git merge can still violate a domain invariant: use an external contract to verify behavior rather than trusting a clean merge.
+- Thinking-mode Qwen exhausted its response budget without valid JSON during early local runs; a bounded non-thinking configuration produced a usable candidate. Invalid proposals cannot enter experiments.
+- Local-only inference is an explicit fail-closed provider policy, not an operating-system sandbox. The default scripted provider remains a reproducible offline baseline.
 
 ## Code map
 
