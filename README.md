@@ -37,9 +37,15 @@ python -m faultgraft core serve
 
 Open [http://127.0.0.1:8765](http://127.0.0.1:8765) to see persisted live state, hypothesis lineage, rejected candidates, evidence and events. The page polls every two seconds and is read-only. Approval and abort remain CLI actions. Do not expose this port to the internet.
 
-![Original scripted incident monitor capture: rejected candidate, verified candidate and independent verification](docs/assets/monitor.png)
+**Semantic merge — incorrect threshold after a clean merge:** baseline 3/6; the first candidate is rejected (4/6), the second independently verifies (6/6).
 
-*Original scripted demo capture (zero model calls), not a screenshot of LM Studio.* The browser test in `evals/capture_monitor.py` reproduces both actual local fixtures and captures their monitor screens. The [CI runs](https://github.com/mntk/faultgraft/actions/workflows/ci.yml) retain the generated `scripted-monitor-screenshots` artifact when the browser check succeeds.
+![Real scripted merge incident monitor showing rejected and verified candidates](docs/assets/monitor-merge.png)
+
+**Async cancellation — pending state and retry:** baseline 4/6; the first candidate is rejected (5/6), the second independently verifies (6/6).
+
+![Real scripted async incident monitor showing rejected and verified candidates](docs/assets/monitor-async.png)
+
+*Actual browser captures of fresh scripted runs (zero LLM calls), not screenshots of LM Studio.* Generated and checked in [GitHub Actions run 51164055647](https://github.com/mntk/faultgraft/actions/runs/51164055647) with `evals/capture_monitor.py`. The [CI workflow](https://github.com/mntk/faultgraft/actions/workflows/ci.yml) retains fresh screenshot artifacts when the browser check passes.
 
 To exercise human controls, substitute the actual incident ID printed by the CLI for ID below:
 
